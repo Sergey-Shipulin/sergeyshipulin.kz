@@ -687,9 +687,9 @@
         .toast {
             position: fixed; left: 50%; bottom: 28px; z-index: 70; max-width: min(520px, calc(100% - 32px)); padding: 14px 20px; border-radius: 16px;
             background: #fff; color: #17131d; font-weight: 600; font-size: 15px; box-shadow: 0 20px 50px -15px rgba(0,0,0,.7);
-            transform: translate(-50%, 160%); transition: transform .45s var(--ease); pointer-events: none;
+            transform: translate(-50%, 160%); transition: transform .45s var(--ease), opacity .3s, visibility .3s; pointer-events: none; opacity: 0; visibility: hidden;
         }
-        .toast.show { transform: translate(-50%, 0); }
+        .toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
         .confetti { position: fixed; inset: 0; z-index: 80; pointer-events: none; }
 
         /* ================= RESPONSIVE ================= */
