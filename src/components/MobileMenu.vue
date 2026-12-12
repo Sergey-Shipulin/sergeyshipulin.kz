@@ -1,0 +1,19 @@
+<script setup>
+import { PHONE } from '../config'
+import { sectionLinks } from '../data/navigation'
+import { ui } from '../composables/useUi'
+
+const close = () => { ui.menuOpen = false }
+</script>
+
+<template>
+  <div id="mobileMenu" class="mobile-menu" :aria-hidden="!ui.menuOpen">
+    <nav aria-label="Мобильная навигация">
+      <a v-for="(link, i) in sectionLinks" :key="link.href" :href="link.href" @click="close"><small>0{{ i + 1 }}</small>{{ link.label }}</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="phone" :href="PHONE.href" @click="close">{{ PHONE.label }}</a>
+      <a class="btn btn-primary btn-block" href="#contact" @click="close">Пройти диагностику бесплатно</a>
+    </div>
+  </div>
+</template>

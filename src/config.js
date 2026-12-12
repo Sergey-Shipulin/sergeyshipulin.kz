@@ -1,0 +1,23 @@
+// Контакты и внешние сервисы сайта.
+
+export const PHONE = { href: 'tel:+77076634540', label: '+7 (707) 663 45 40' }
+export const WHATSAPP_NUMBER = '77076634540'
+export const METRIKA_ID = 106309162
+
+// Заявки уходят в Google Форму «Заявка с сайта sergeyshipulin.kz»
+// (ответы — во вкладке «Ответы» формы, уведомления — на почту).
+// Если форму пересоздадите, замените action и коды полей entry.*.
+export const GOOGLE_FORM = {
+  action: 'https://docs.google.com/forms/d/e/1FAIpQLSe4_DvaZcFeGgHbKcgVO9E403esEg0foVMbX_YIH4niymcY1g/formResponse',
+  fields: {
+    name: 'entry.472378760',
+    phone: 'entry.889404817',
+    telegram: 'entry.1481861068',
+    email: 'entry.294922373',
+    plan: 'entry.278573818',
+    contact: 'entry.1160737847',
+    time: 'entry.1664162386',
+    quiz: 'entry.1112790649',
+    calc: 'entry.2079411903'
+  }
+}

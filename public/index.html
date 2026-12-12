@@ -1,17 +1,36 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="ru">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
-    <title><%= htmlWebpackPlugin.options.title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <% if (NODE_ENV === 'production') { %>
+    <!-- Yandex.Metrika counter (только в продакшен-сборке) -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106309162', 'ym');
+        ym(106309162, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true, webvisor:true});
+    </script>
+    <!-- /Yandex.Metrika counter -->
+    <% } %>
+    <title>Бизнес-трекинг с Сергеем Шипулиным — находим и устраняем ключевое ограничение бизнеса</title>
+    <meta name="description" content="Бизнес-трекинг для предпринимателей, руководителей и стартапов: одна измеримая цель, ключевое ограничение и недельные спринты до результата. Первая диагностическая сессия — бесплатно.">
+    <meta property="og:title" content="Бизнес-трекинг с Сергеем Шипулиным">
+    <meta property="og:description" content="Находим и устраняем ключевое ограничение бизнеса. Диагностическая сессия — бесплатно.">
+    <meta property="og:image" content="https://sergeyshipulin.kz/sergey-portrait.png">
+    <meta name="theme-color" content="#0c0b0f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
     <noscript>
-      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+      <% if (NODE_ENV === 'production') { %><div><img src="https://mc.yandex.ru/watch/106309162" style="position:absolute; left:-9999px;" alt=""></div><% } %>
+      <p>Бизнес-трекинг с Сергеем Шипулиным. Для работы сайта включите JavaScript или позвоните: <a href="tel:+77076634540">+7 (707) 663 45 40</a></p>
     </noscript>
     <div id="app"></div>
-    <!-- built files will be auto injected -->
   </body>
 </html>

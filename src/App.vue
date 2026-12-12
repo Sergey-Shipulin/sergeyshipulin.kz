@@ -1,26 +1,53 @@
-<template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
-</template>
+<script setup>
+import { nextTick, onMounted } from 'vue'
+import { ui } from './composables/useUi'
+import AppHeader from './components/AppHeader.vue'
+import AppFooter from './components/AppFooter.vue'
+import MobileMenu from './components/MobileMenu.vue'
+import ChatWidget from './components/ChatWidget.vue'
+import CursorGlow from './components/CursorGlow.vue'
+import StickyCta from './components/StickyCta.vue'
+import HeroSection from './components/sections/HeroSection.vue'
+import AudienceSection from './components/sections/AudienceSection.vue'
+import TrackingSection from './components/sections/TrackingSection.vue'
+import SimulatorSection from './components/sections/SimulatorSection.vue'
+import QuizSection from './components/sections/QuizSection.vue'
+import BenefitsSection from './components/sections/BenefitsSection.vue'
+import CalculatorSection from './components/sections/CalculatorSection.vue'
+import PricingSection from './components/sections/PricingSection.vue'
+import ReviewsSection from './components/sections/ReviewsSection.vue'
+import ContactSection from './components/sections/ContactSection.vue'
 
-<script>
-import HelloWorld from './components/HelloWorld.vue'
-
-export default {
-  name: 'App',
-  components: {
-    HelloWorld
-  }
-}
+// Страница рисуется после загрузки скрипта, поэтому переход по ссылке
+// вида sergeyshipulin.kz/#pricing браузер сам не выполнит.
+onMounted(async () => {
+  const id = window.location.hash.slice(1)
+  if (!id) return
+  await nextTick()
+  document.getElementById(id)?.scrollIntoView()
+})
 </script>
 
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
-</style>
+<template>
+  <CursorGlow />
+  <AppHeader />
+  <MobileMenu />
+
+  <main id="top">
+    <HeroSection />
+    <AudienceSection />
+    <TrackingSection />
+    <SimulatorSection />
+    <QuizSection />
+    <BenefitsSection />
+    <CalculatorSection />
+    <PricingSection />
+    <ReviewsSection />
+    <ContactSection />
+  </main>
+
+  <AppFooter />
+  <ChatWidget />
+  <div class="toast" :class="{ show: ui.toastVisible }" role="status">{{ ui.toastText }}</div>
+  <StickyCta />
+</template>
