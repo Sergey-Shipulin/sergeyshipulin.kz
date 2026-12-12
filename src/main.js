@@ -1,12 +1,6 @@
-import { createApp } from 'vue'
-import App from './App.vue'
-import { reveal, spot, tiltable, magnetic, countUp } from './directives'
-import './assets/styles/main.css'
+import { createApp, createSSRApp } from 'vue'
+import { buildApp } from './app'
 
-createApp(App)
-  .directive('reveal', reveal)
-  .directive('spot', spot)
-  .directive('tiltable', tiltable)
-  .directive('magnetic', magnetic)
-  .directive('count-up', countUp)
-  .mount('#app')
+// В готовой сборке HTML уже внутри #app — Vue его оживляет, а не рисует заново.
+const prerendered = document.getElementById('app').hasChildNodes()
+buildApp(prerendered ? createSSRApp : createApp).mount('#app')

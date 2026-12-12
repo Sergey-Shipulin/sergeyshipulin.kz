@@ -46,7 +46,7 @@ const hint = computed(() => `Например, конверсия ${percent(valu
 const summary = computed(() => `выручка ${money(r.value.now)}/мес, рост метрики +${values.boost}% → +${money(r.value.plus)}/мес`)
 
 // Главная цифра плавно докручивается до нового значения.
-const shownPlus = ref(0)
+const shownPlus = ref(r.value.plus)
 let raf
 watch(() => r.value.plus, target => {
   cancelAnimationFrame(raf)
@@ -59,7 +59,7 @@ watch(() => r.value.plus, target => {
     if (p < 1) raf = requestAnimationFrame(tick)
   }
   tick(t0)
-}, { immediate: true })
+})
 onBeforeUnmount(() => cancelAnimationFrame(raf))
 </script>
 

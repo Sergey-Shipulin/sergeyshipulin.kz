@@ -37,8 +37,11 @@ function onBarEnd(i) {
 
 const hover = (e, on) => { if (e.pointerType === 'mouse') hovered.value = on }
 
-const observer = new IntersectionObserver(([e]) => { visible.value = e.isIntersecting }, { threshold: 0.3 })
-onMounted(() => observer.observe(root.value))
+let observer
+onMounted(() => {
+  observer = new IntersectionObserver(([e]) => { visible.value = e.isIntersecting }, { threshold: 0.3 })
+  observer.observe(root.value)
+})
 onBeforeUnmount(() => {
   observer.disconnect()
   clearTimeout(timer)

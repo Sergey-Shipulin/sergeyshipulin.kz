@@ -16,7 +16,14 @@ npm run lint       # проверка кода
 - `src/data/` — вопросы теста, пункты меню, иконки
 - `src/config.js` — телефон, WhatsApp, Google Форма, номер Метрики
 - `src/assets/styles/main.css` — все стили
-- `public/index.html` — заголовок, описание, счётчик Метрики (только в сборке)
+- `public/index.html` — заголовок, описание, микроразметка, счётчик Метрики (только в сборке)
+- `public/robots.txt`, `public/sitemap.xml` — файлы для поисковиков
+- `public/og-image.jpg` — картинка для превью ссылки в соцсетях и мессенджерах
+- `scripts/prerender.js` — после сборки вписывает готовый текст страницы в `dist/index.html`,
+  чтобы поисковики видели его без JavaScript. Код вне `onMounted` выполняется и в Node,
+  поэтому `window` и `document` там недоступны (см. `isBrowser` в `src/utils/env.js`)
+
+Если меняете тарифы, обновите цены и в микроразметке `public/index.html`.
 
 ## Публикация
 

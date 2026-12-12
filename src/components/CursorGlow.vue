@@ -1,11 +1,11 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { finePointer, reduceMotion } from '../utils/env'
+import { finePointer, isBrowser, reduceMotion } from '../utils/env'
 
 const glow = ref(null)
 let raf
-let x = window.innerWidth / 2
-let y = window.innerHeight / 2
+let x = isBrowser ? window.innerWidth / 2 : 0
+let y = isBrowser ? window.innerHeight / 2 : 0
 let targetX = x
 let targetY = y
 

@@ -45,7 +45,7 @@ const stats = [
       </div>
 
       <div v-reveal class="stats">
-        <div v-for="stat in stats" :key="stat.to" class="stat"><b v-count-up="stat"></b><span>{{ stat.text }}</span></div>
+        <div v-for="stat in stats" :key="stat.to" class="stat"><b v-count-up="stat">{{ stat.to }}{{ stat.suffix }}</b><span>{{ stat.text }}</span></div>
         <div class="stats-note">Цифры из кейсов клиентов — подробности в разделе «Отзывы»</div>
       </div>
 

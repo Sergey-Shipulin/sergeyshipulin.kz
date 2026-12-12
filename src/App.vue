@@ -18,8 +18,8 @@ import PricingSection from './components/sections/PricingSection.vue'
 import ReviewsSection from './components/sections/ReviewsSection.vue'
 import ContactSection from './components/sections/ContactSection.vue'
 
-// Страница рисуется после загрузки скрипта, поэтому переход по ссылке
-// вида sergeyshipulin.kz/#pricing браузер сам не выполнит.
+// При разработке страница рисуется после загрузки скрипта, поэтому переход
+// по ссылке вида /#pricing браузер сам не выполнит.
 onMounted(async () => {
   const id = window.location.hash.slice(1)
   if (!id) return

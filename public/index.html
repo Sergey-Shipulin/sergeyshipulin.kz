@@ -16,11 +16,68 @@
     </script>
     <!-- /Yandex.Metrika counter -->
     <% } %>
-    <title>Бизнес-трекинг с Сергеем Шипулиным — находим и устраняем ключевое ограничение бизнеса</title>
-    <meta name="description" content="Бизнес-трекинг для предпринимателей, руководителей и стартапов: одна измеримая цель, ключевое ограничение и недельные спринты до результата. Первая диагностическая сессия — бесплатно.">
-    <meta property="og:title" content="Бизнес-трекинг с Сергеем Шипулиным">
+    <script>document.documentElement.classList.add('js')</script>
+    <title>Бизнес-трекинг для предпринимателей — Сергей Шипулин</title>
+    <meta name="description" content="Бизнес-трекинг для предпринимателей, руководителей и стартапов: одна цель, ключевое ограничение, недельные спринты. Первая диагностика — бесплатно.">
+    <link rel="canonical" href="https://sergeyshipulin.kz/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Сергей Шипулин — бизнес-трекинг">
+    <meta property="og:url" content="https://sergeyshipulin.kz/">
+    <meta property="og:title" content="Бизнес-трекинг для предпринимателей — Сергей Шипулин">
     <meta property="og:description" content="Находим и устраняем ключевое ограничение бизнеса. Диагностическая сессия — бесплатно.">
-    <meta property="og:image" content="https://sergeyshipulin.kz/sergey-portrait.png">
+    <meta property="og:image" content="https://sergeyshipulin.kz/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Сергей Шипулин, бизнес-трекер">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Цены в микроразметке должны совпадать с PricingSection.vue -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://sergeyshipulin.kz/#website",
+          "url": "https://sergeyshipulin.kz/",
+          "name": "Сергей Шипулин — бизнес-трекинг",
+          "inLanguage": "ru",
+          "publisher": { "@id": "https://sergeyshipulin.kz/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://sergeyshipulin.kz/#person",
+          "name": "Сергей Шипулин",
+          "jobTitle": "Бизнес-трекер",
+          "url": "https://sergeyshipulin.kz/",
+          "image": "https://sergeyshipulin.kz/sergey-portrait.png",
+          "telephone": "+77076634540",
+          "email": "info@sergeyshipulin.kz",
+          "sameAs": [
+            "https://www.instagram.com/shipulin_prime",
+            "https://t.me/shipulin_prime",
+            "https://t.me/shipulin_prime_channel",
+            "https://www.linkedin.com/in/shipulinprime"
+          ]
+        },
+        {
+          "@type": "Service",
+          "@id": "https://sergeyshipulin.kz/#service",
+          "name": "Бизнес-трекинг",
+          "serviceType": "Бизнес-трекинг",
+          "description": "Система управляемого роста через работу с ключевым ограничением бизнеса: одна измеримая цель, 2–3 гипотезы и недельные спринты.",
+          "url": "https://sergeyshipulin.kz/",
+          "provider": { "@id": "https://sergeyshipulin.kz/#person" },
+          "offers": [
+            { "@type": "Offer", "name": "Диагностическая сессия", "price": 0, "priceCurrency": "KZT", "url": "https://sergeyshipulin.kz/#pricing" },
+            { "@type": "Offer", "name": "Системный трекинг", "url": "https://sergeyshipulin.kz/#pricing", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 550000, "priceCurrency": "KZT", "unitCode": "MON" } },
+            { "@type": "Offer", "name": "Стратегический трекинг", "url": "https://sergeyshipulin.kz/#pricing", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 1000000, "priceCurrency": "KZT", "unitCode": "MON" } }
+          ]
+        }
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#0c0b0f">
     <link rel="icon" href="<%= BASE_URL %>favicon.ico" sizes="32x32">
     <link rel="icon" href="<%= BASE_URL %>favicon.svg" type="image/svg+xml">
@@ -32,7 +89,7 @@
   <body>
     <noscript>
       <% if (NODE_ENV === 'production') { %><div><img src="https://mc.yandex.ru/watch/106309162" style="position:absolute; left:-9999px;" alt=""></div><% } %>
-      <p>Бизнес-трекинг с Сергеем Шипулиным. Для работы сайта включите JavaScript или позвоните: <a href="tel:+77076634540">+7 (707) 663 45 40</a></p>
+      <p>Форма заявки, тест и калькулятор работают с JavaScript. Без него можно позвонить: <a href="tel:+77076634540">+7 (707) 663 45 40</a></p>
     </noscript>
     <div id="app"></div>
   </body>

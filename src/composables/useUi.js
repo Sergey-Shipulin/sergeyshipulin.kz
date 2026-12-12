@@ -1,4 +1,5 @@
 import { reactive, watch } from 'vue'
+import { isBrowser } from '../utils/env'
 
 // Общее состояние интерфейса: меню, чат, всплывающее сообщение.
 export const ui = reactive({
@@ -10,7 +11,7 @@ export const ui = reactive({
 })
 
 // Стили завязаны на классы body, поэтому держим их в соответствии с состоянием.
-watch(
+if (isBrowser) watch(
   () => [ui.menuOpen, ui.chatOpen, ui.chatSeen],
   ([menu, chat, seen]) => {
     document.body.classList.toggle('menu-open', menu)

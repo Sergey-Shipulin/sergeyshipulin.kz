@@ -1,11 +1,11 @@
-import { finePointer, reduceMotion } from './utils/env'
+import { finePointer, isBrowser, reduceMotion } from './utils/env'
 
 const pointerEffects = finePointer && !reduceMotion
 
 // Появление при прокрутке. В updated класс возвращаем: Vue затирает его,
 // когда у элемента меняется динамический :class.
 const shown = new WeakSet()
-const revealObserver = new IntersectionObserver(entries => entries.forEach(e => {
+const revealObserver = isBrowser && new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return
   shown.add(e.target)
   e.target.classList.add('in')
@@ -13,6 +13,7 @@ const revealObserver = new IntersectionObserver(entries => entries.forEach(e => 
 }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
 
 export const reveal = {
+  getSSRProps: () => ({ class: 'reveal' }),
   beforeMount(el) { el.classList.add('reveal') },
   mounted(el) { revealObserver.observe(el) },
   updated(el) {
