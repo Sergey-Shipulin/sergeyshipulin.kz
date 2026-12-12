@@ -16,6 +16,7 @@ import BenefitsSection from './components/sections/BenefitsSection.vue'
 import CalculatorSection from './components/sections/CalculatorSection.vue'
 import PricingSection from './components/sections/PricingSection.vue'
 import ReviewsSection from './components/sections/ReviewsSection.vue'
+import FaqSection from './components/sections/FaqSection.vue'
 import ContactSection from './components/sections/ContactSection.vue'
 
 // При разработке страница рисуется после загрузки скрипта, поэтому переход
@@ -43,6 +44,7 @@ onMounted(async () => {
     <CalculatorSection />
     <PricingSection />
     <ReviewsSection />
+    <FaqSection />
     <ContactSection />
   </main>
 

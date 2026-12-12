@@ -6,7 +6,7 @@ import { sectionLinks } from '../data/navigation'
 <template>
   <footer class="footer">
     <div class="wrap">
-      <div>© Сергей Шипулин · Бизнес-трекинг</div>
+      <div>© Сергей Шипулин · Бизнес-консультации и трекинг</div>
       <nav aria-label="Нижняя навигация">
         <a v-for="link in sectionLinks" :key="link.href" :href="link.href">{{ link.label }}</a>
         <a :href="PHONE.href">{{ PHONE.label }}</a>

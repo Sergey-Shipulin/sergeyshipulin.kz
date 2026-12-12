@@ -28,12 +28,14 @@ function onMove(e) {
       <div v-spot class="hero-card spot" @pointermove="onMove" @pointerleave="tilt = ''">
         <div class="hero-grid"></div>
         <div class="hero-copy">
-          <div class="badge"><span class="badge-dot"></span>Бизнес-трекинг с Сергеем Шипулиным</div>
-          <h1 data-split :class="{ in: titleIn }">
-            <template v-for="(word, i) in title" :key="word"><span class="w"><span :style="{ '--i': i }">{{ word }}</span></span>{{ ' ' }}</template>
-            <em style="font-style:normal">
-              <template v-for="(word, i) in accent" :key="word"><span class="w"><span class="accent-word" :style="{ '--i': title.length + i }">{{ word }}</span></span>{{ i < accent.length - 1 ? ' ' : '' }}</template>
-            </em>
+          <h1>
+            <span class="badge"><span class="badge-dot"></span>Бизнес-консультант Сергей Шипулин</span>{{ ' ' }}
+            <span data-split class="hero-title" :class="{ in: titleIn }">
+              <template v-for="(word, i) in title" :key="word"><span class="w"><span :style="{ '--i': i }">{{ word }}</span></span>{{ ' ' }}</template>
+              <em style="font-style:normal">
+                <template v-for="(word, i) in accent" :key="word"><span class="w"><span class="accent-word" :style="{ '--i': title.length + i }">{{ word }}</span></span>{{ i < accent.length - 1 ? ' ' : '' }}</template>
+              </em>
+            </span>
           </h1>
           <p v-reveal class="hero-lead" style="--d:.5s">Сфокусируемся на одной измеримой цели, выявим ключевое ограничение и запустим серию проверяемых гипотез до достижения результата.</p>
           <div v-reveal class="hero-cta" style="--d:.65s">
@@ -57,7 +59,7 @@ function onMove(e) {
             <div class="halo"></div>
             <picture>
               <source srcset="../../assets/images/sergey-portrait.webp" type="image/webp">
-              <img src="../../assets/images/sergey-portrait.png" alt="Сергей Шипулин, бизнес-трекер" width="900" height="884" fetchpriority="high">
+              <img src="../../assets/images/sergey-portrait.png" alt="Сергей Шипулин, бизнес-консультант и трекер" width="900" height="884" fetchpriority="high">
             </picture>
           </div>
           <div class="hero-stat s1">

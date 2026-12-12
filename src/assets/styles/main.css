@@ -207,6 +207,8 @@ main, .footer { position: relative; z-index: 1; }
 .badge-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #3ee08f; animation: ping 2s ease-out infinite; }
 @keyframes ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
 .hero h1 { font-size: clamp(32px, 4vw, 54px); line-height: 1.08; }
+.hero h1 .badge { font: 400 14px/1.6 var(--body); letter-spacing: 0; }
+.hero-title { display: block; }
 .hero h1 .accent-word {
     background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
     padding-bottom: .06em;
@@ -448,6 +450,9 @@ main, .footer { position: relative; z-index: 1; }
 .ba.after .ps-label { color: var(--green); }
 
 /* ---------- Contact ---------- */
+.faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.faq h3 { font-size: 20px; line-height: 1.3; margin-bottom: 12px; }
+.faq p { color: var(--muted); }
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 32px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .contact-side {
     position: relative; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
