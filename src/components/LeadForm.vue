@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, reactive, ref } from 'vue'
-import { GOOGLE_FORM, PHONE } from '../config'
+import { GOOGLE_FORM, PHONE, PRIVACY_URL } from '../config'
 import { lead } from '../composables/useLead'
 import { confetti } from '../utils/confetti'
 import { goal } from '../utils/goal'
@@ -97,7 +97,7 @@ async function submit() {
     </div>
     <label class="consent" :class="{ invalid: invalid.consent }">
       <input id="f-consent" v-model="form.consent" type="checkbox" name="consent" @change="invalid.consent = false">
-      <span>Я даю согласие на обработку моих <a href="#">персональных данных</a></span>
+      <span>Я даю согласие на обработку моих <a :href="PRIVACY_URL" target="_blank" rel="noopener">персональных данных</a></span>
     </label>
     <button class="btn btn-primary btn-block" type="submit" :disabled="sending">Отправить заявку <BaseIcon name="arrow" class="arrow" /></button>
 

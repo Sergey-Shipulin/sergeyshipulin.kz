@@ -4,6 +4,9 @@ export const PHONE = { href: 'tel:+77076634540', label: '+7 (707) 663 45 40' }
 export const WHATSAPP_NUMBER = '77076634540'
 export const METRIKA_ID = 106309162
 
+// Политика конфиденциальности: Google Документ, доступ на чтение по ссылке
+export const PRIVACY_URL = 'https://docs.google.com/document/d/1tBh8UV7tdtSSMW0NdP_SBKJwe1daqCBoTpTWoY24mQ0/preview'
+
 // Заявки уходят в Google Форму «Заявка с сайта sergeyshipulin.kz»
 // (ответы — во вкладке «Ответы» формы, уведомления — на почту).
 // Если форму пересоздадите, замените action и коды полей entry.*.
