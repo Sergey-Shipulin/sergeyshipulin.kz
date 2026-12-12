@@ -6,9 +6,9 @@ import telegram from '../../assets/icons/telegram.svg'
 import linkedin from '../../assets/icons/linkedin.svg'
 
 const socials = [
-  { label: 'Instagram', href: 'https://instagram.com/sergey__shipulin', icon: instagram },
-  { label: 'Telegram', href: 'https://t.me/sergeyshipulin', icon: telegram },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/sergeyshipulin', icon: linkedin }
+  { label: 'Instagram', href: 'https://www.instagram.com/shipulin_prime', icon: instagram },
+  { label: 'Telegram', href: 'https://t.me/shipulin_prime', icon: telegram },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shipulinprime', icon: linkedin }
 ]
 </script>
 

@@ -11,7 +11,7 @@ import { sectionLinks } from '../data/navigation'
         <a v-for="link in sectionLinks" :key="link.href" :href="link.href">{{ link.label }}</a>
         <a :href="PHONE.href">{{ PHONE.label }}</a>
         <a href="mailto:info@sergeyshipulin.kz">info@sergeyshipulin.kz</a>
-        <a href="https://t.me/sergey_shipulin_channel" target="_blank" rel="noopener">Telegram-канал</a>
+        <a href="https://t.me/shipulin_prime_channel" target="_blank" rel="noopener">Telegram-канал</a>
       </nav>
     </div>
   </footer>
