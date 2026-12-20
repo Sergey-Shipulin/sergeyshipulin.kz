@@ -105,12 +105,10 @@ main, .footer { position: relative; z-index: 1; }
     transition: background .3s, box-shadow .3s;
 }
 .header.scrolled .header-bar { background: rgba(14, 12, 18, .82); box-shadow: 0 10px 40px -20px rgba(0,0,0,.8); }
-.logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; white-space: nowrap; }
-.logo-mark {
-    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--grad); font: 700 12px/1 var(--head); letter-spacing: 0;
-    box-shadow: 0 0 0 4px rgba(191,0,255,.15);
-}
+.logo { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.logo-name { font: 600 17px/1 'Onest', var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.logo-tag { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; line-height: 1; color: var(--muted); }
+.logo-tag::before { content: ''; width: 1px; height: 18px; background: rgba(255, 255, 255, .22); }
 .nav { position: relative; display: flex; gap: 2px; }
 .nav a { position: relative; z-index: 1; font-size: 15px; color: var(--muted); padding: 10px 16px; border-radius: 999px; transition: color .25s; white-space: nowrap; }
 .nav a:hover, .nav a.active { color: var(--text); }
@@ -726,7 +724,10 @@ main, .footer { position: relative; z-index: 1; }
     .header { padding: 10px 0; }
     .header-bar { padding: 7px 7px 7px 14px; }
     .header-actions .phone { display: none; }
-    .logo-name { font-size: 14px; }
+    .logo { gap: 10px; }
+    .logo-name { font-size: 14px; letter-spacing: .12em; }
+    .logo-tag { gap: 10px; font-size: 11.5px; }
+    .logo-tag::before { height: 14px; }
     .hero { padding-top: 88px; }
     .hero-card { border-radius: 24px; }
     .hero-copy { padding: 32px 20px 0; }
@@ -806,7 +807,13 @@ main, .footer { position: relative; z-index: 1; }
     .calc { border-radius: 24px; }
     .calc-in, .calc-out { padding: 24px 20px; }
 }
+/* между 1100 и 1200 px меню и лого целиком не помещаются в шапку */
+@media (min-width: 1101px) and (max-width: 1200px) {
+    .logo-tag { display: none; }
+}
+@media (max-width: 340px) {
+    .logo-tag { display: none; }
+}
 @media (max-width: 380px) {
-    .logo-name { display: none; }
     .tab { font-size: 12px; }
 }
