@@ -87,7 +87,10 @@ async function choose(option) {
 
 function go(selector) {
   ui.chatOpen = false
-  setTimeout(() => document.querySelector(selector).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }), 250)
+  const section = document.querySelector(selector)
+  // на страницах инструментов есть только форма, остальные секции — на главной
+  if (!section) return window.location.assign('/' + selector)
+  setTimeout(() => section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }), 250)
 }
 
 async function ask() {

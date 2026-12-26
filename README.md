@@ -14,12 +14,14 @@ npm run lint       # проверка кода
 - `src/components/sections/` — секции страницы, по файлу на каждую
 - `src/components/` — шапка, меню, форма заявки, чат, видеоотзыв
 - `src/data/` — вопросы теста, пункты меню, иконки
+- `src/data/tools/` — тексты раздела «Инструменты» (`/tools/`), по файлу на страницу;
+  страницы собирает `src/ToolsApp.vue` из блоков в `src/components/tools/`
 - `src/config.js` — телефон, WhatsApp, Google Форма, номер Метрики
-- `src/assets/styles/main.css` — все стили
+- `src/assets/styles/main.css` — общие стили, `tools.css` — стили раздела «Инструменты»
 - `public/index.html` — заголовок, описание, микроразметка, счётчик Метрики (только в сборке)
-- `public/robots.txt`, `public/sitemap.xml` — файлы для поисковиков
+- `public/robots.txt` — файл для поисковиков, `sitemap.xml` создаётся при сборке
 - `public/og-image.jpg` — картинка для превью ссылки в соцсетях и мессенджерах
-- `scripts/prerender.js` — после сборки вписывает готовый текст страницы в `dist/index.html`,
+- `scripts/prerender.js` — после сборки вписывает готовый текст в страницы `dist`,
   чтобы поисковики видели его без JavaScript. Код вне `onMounted` выполняется и в Node,
   поэтому `window` и `document` там недоступны (см. `isBrowser` в `src/utils/env.js`)
 

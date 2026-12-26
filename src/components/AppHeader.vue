@@ -1,14 +1,19 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import { PHONE } from '../config'
-import { headerLinks } from '../data/navigation'
+import { headerLinks, TOOLS_PATH } from '../data/navigation'
 import { ui } from '../composables/useUi'
 import { useWindowEvent } from '../composables/useWindowEvent'
+
+const props = defineProps({ home: Boolean })
+const links = headerLinks(props.home)
+// на страницах инструментов всегда подсвечен свой раздел
+const ownLink = props.home ? -1 : links.findIndex(l => l.href === TOOLS_PATH)
 
 const nav = ref(null)
 const scrolled = ref(false)
 const progress = ref(0)
-const current = ref(-1)
+const current = ref(ownLink)
 const pill = reactive({ opacity: 0, width: '0px', transform: 'translateX(0px)' })
 
 let ticking = false
@@ -19,17 +24,19 @@ function update() {
   scrolled.value = y > 20
   progress.value = max > 0 ? y / max : 0
 
+  if (!props.home) return movePill(ownLink)
+
   // какая секция сейчас на экране
   const line = window.innerHeight * 0.4
   const above = id => document.querySelector(id).getBoundingClientRect().top < line
   let active = -1
-  headerLinks.forEach((l, i) => { if (above(l.href)) active = i })
+  links.forEach((l, i) => { if (l.href.startsWith('#') && above(l.href)) active = i })
   if (above('#contact')) active = -1
-  current.value = active
   movePill(active)
 }
 
 function movePill(i) {
+  current.value = i
   const link = nav.value.querySelectorAll('a')[i]
   pill.opacity = link ? 1 : 0
   if (!link) return
@@ -55,13 +62,13 @@ onMounted(() => requestAnimationFrame(update))
   <header class="header" :class="{ scrolled }">
     <div class="wrap">
       <div class="header-bar">
-        <a href="#top" class="logo" aria-label="На главную">
+        <a :href="home ? '#top' : '/'" class="logo" aria-label="На главную">
           <span class="logo-name">Шипулин</span>
           <span class="logo-tag">бизнес-трекинг</span>
         </a>
         <nav ref="nav" class="nav" aria-label="Основная навигация">
           <span class="nav-pill" :style="pill"></span>
-          <a v-for="(link, i) in headerLinks" :key="link.href" :href="link.href" :class="{ active: i === current }">{{ link.label }}</a>
+          <a v-for="(link, i) in links" :key="link.href" :href="link.href" :class="{ active: i === current }" :aria-current="i === ownLink ? 'true' : null">{{ link.label }}</a>
         </nav>
         <div class="header-actions">
           <a class="phone" :href="PHONE.href">{{ PHONE.label }}</a>
