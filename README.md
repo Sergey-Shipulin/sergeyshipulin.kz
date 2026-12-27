@@ -16,8 +16,12 @@ npm run lint       # проверка кода
 - `src/data/` — вопросы теста, пункты меню, иконки
 - `src/data/tools/` — тексты раздела «Инструменты» (`/tools/`), по файлу на страницу;
   страницы собирает `src/ToolsApp.vue` из блоков в `src/components/tools/`
+- `src/data/about/` — раздел «Обо мне» (`/about/`): `index.js` — опыт, навыки, мероприятия и СМИ,
+  `projects.js` — проекты, `documents.js` — письма и сертификаты, `facts.js` — цифры;
+  страницы собирает `src/AboutApp.vue` из `src/components/about/`
+- `src/utils/experience.js` — стаж в IT считается от февраля 2021 года и растёт сам
 - `src/config.js` — телефон, WhatsApp, Google Форма, номер Метрики
-- `src/assets/styles/main.css` — общие стили, `tools.css` — стили раздела «Инструменты»
+- `src/assets/styles/main.css` — общие стили, `tools.css` и `about.css` — стили разделов
 - `public/index.html` — заголовок, описание, микроразметка, счётчик Метрики (только в сборке)
 - `public/robots.txt` — файл для поисковиков, `sitemap.xml` создаётся при сборке
 - `public/og-image.jpg` — картинка для превью ссылки в соцсетях и мессенджерах

@@ -11,6 +11,7 @@ export const tools = typo([goals, canvas, traction, hadi, agile])
 
 export const hub = {
   path: '/tools/',
+  name: 'Инструменты',
   metaTitle: 'Инструменты трекинга: цели, Product Canvas, HADI, Agile — Сергей Шипулин',
   description: 'Пять инструментов бизнес-трекинга с шаблонами, статьями и чек-листами: целеполагание, Product Canvas, трекшн-карта, HADI-циклы и Agile.'
 }

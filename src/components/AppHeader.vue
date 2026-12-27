@@ -1,14 +1,15 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import { PHONE } from '../config'
-import { headerLinks, TOOLS_PATH } from '../data/navigation'
+import { headerLinks } from '../data/navigation'
 import { ui } from '../composables/useUi'
 import { useWindowEvent } from '../composables/useWindowEvent'
 
-const props = defineProps({ home: Boolean })
+// section — адрес раздела, к которому относится страница: /tools/ или /about/
+const props = defineProps({ home: Boolean, section: { type: String, default: '' } })
 const links = headerLinks(props.home)
-// на страницах инструментов всегда подсвечен свой раздел
-const ownLink = props.home ? -1 : links.findIndex(l => l.href === TOOLS_PATH)
+// на внутренних страницах всегда подсвечен свой раздел
+const ownLink = props.home ? -1 : links.findIndex(l => l.href === props.section)
 
 const nav = ref(null)
 const scrolled = ref(false)

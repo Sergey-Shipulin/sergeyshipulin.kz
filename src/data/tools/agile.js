@@ -1,9 +1,7 @@
+import { catalog } from './catalog'
+
 export default {
-  key: 'agile',
-  path: '/tools/agile/',
-  name: 'Agile',
-  summary: 'Узнать об ошибке через неделю, а не через квартал',
-  situation: 'План выполнен в срок, а клиенты работают по-старому',
+  ...catalog.agile,
   example: { title: 'Ритм', text: 'Заявок без звонка: с нуля до 45% за четыре недели' },
   metaTitle: 'Agile для бизнеса: недельные циклы, пример и шаблон — Сергей Шипулин',
   description: 'Agile простыми словами: четыре шага цикла, ценности, Scrum или Kanban, пример на четыре недели, частые ошибки, чек-лист и шаблон.',

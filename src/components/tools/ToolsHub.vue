@@ -1,5 +1,5 @@
 <script setup>
-import { tools } from '../../data/tools'
+import { hub, tools } from '../../data/tools'
 import { typo } from '../../utils/typography'
 import BaseIcon from '../ui/BaseIcon.vue'
 import ToolHero from './ToolHero.vue'
@@ -10,7 +10,7 @@ const lead = typo('Пять инструментов, с которыми мы �
 </script>
 
 <template>
-  <ToolHero title="Инструменты трекинга:" :accent="accent" :lead="lead">
+  <ToolHero :crumb="hub.name" title="Инструменты трекинга:" :accent="accent" :lead="lead">
     <template #actions>
       <a class="btn btn-primary" href="#contact">Пройти диагностическую сессию <BaseIcon name="arrow" class="arrow" /></a>
     </template>

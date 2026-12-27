@@ -1,5 +1,5 @@
 <script setup>
-import { tools } from '../../data/tools'
+import { hub, tools } from '../../data/tools'
 import { goal } from '../../utils/goal'
 import BaseIcon from '../ui/BaseIcon.vue'
 import ToolBlock from './ToolBlock.vue'
@@ -23,7 +23,7 @@ const track = kind => goal('tool_material', { tool: props.tool.key, kind })
 </script>
 
 <template>
-  <ToolHero :crumb="tool.name" :title="tool.title" :accent="tool.accent" :lead="tool.lead">
+  <ToolHero :crumb="tool.name" :parents="[hub]" :title="tool.title" :accent="tool.accent" :lead="tool.lead">
     <template #actions>
       <a class="btn btn-primary" :href="tool.links.template" target="_blank" rel="noopener" @click="track('template')">Скопировать шаблон</a>
       <a class="btn btn-ghost" :href="tool.links.article" target="_blank" rel="noopener" @click="track('article')">Читать статью</a>

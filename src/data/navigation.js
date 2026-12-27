@@ -1,4 +1,5 @@
 export const TOOLS_PATH = '/tools/'
+export const ABOUT_PATH = '/about/'
 
 const links = [
   { href: '#audience', label: 'Для кого' },
@@ -8,11 +9,12 @@ const links = [
   { href: '#calc', label: 'Калькулятор' },
   { href: TOOLS_PATH, label: 'Инструменты' },
   { href: '#pricing', label: 'Тарифы' },
-  { href: '#reviews', label: 'Отзывы' }
+  { href: '#reviews', label: 'Отзывы' },
+  { href: ABOUT_PATH, label: 'Обо мне' }
 ]
 
 // Секции есть только на главной, поэтому с других страниц ссылка ведёт на /#секция.
 export const sectionLinks = home => links.map(l => home || !l.href.startsWith('#') ? l : { ...l, href: '/' + l.href })
 
-// В шапке калькулятор не показываем — не помещается.
-export const headerLinks = home => sectionLinks(home).filter(l => !l.href.endsWith('#calc'))
+// В шапке симулятор и калькулятор не показываем — не помещаются.
+export const headerLinks = home => sectionLinks(home).filter(l => !/#(sim|calc)$/.test(l.href))

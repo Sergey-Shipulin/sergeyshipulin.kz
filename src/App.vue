@@ -12,9 +12,11 @@ import AudienceSection from './components/sections/AudienceSection.vue'
 import TrackingSection from './components/sections/TrackingSection.vue'
 import SimulatorSection from './components/sections/SimulatorSection.vue'
 import QuizSection from './components/sections/QuizSection.vue'
+import ToolsSection from './components/sections/ToolsSection.vue'
 import BenefitsSection from './components/sections/BenefitsSection.vue'
 import CalculatorSection from './components/sections/CalculatorSection.vue'
 import PricingSection from './components/sections/PricingSection.vue'
+import AboutSection from './components/sections/AboutSection.vue'
 import ReviewsSection from './components/sections/ReviewsSection.vue'
 import FaqSection from './components/sections/FaqSection.vue'
 import ContactSection from './components/sections/ContactSection.vue'
@@ -33,9 +35,11 @@ useHashScroll()
     <TrackingSection />
     <SimulatorSection />
     <QuizSection />
+    <ToolsSection />
     <BenefitsSection />
     <CalculatorSection />
     <PricingSection />
+    <AboutSection />
     <ReviewsSection />
     <FaqSection />
     <ContactSection />

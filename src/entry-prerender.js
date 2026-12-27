@@ -3,8 +3,31 @@ import { renderToString } from 'vue/server-renderer'
 import { buildApp } from './app'
 import App from './App.vue'
 import ToolsApp from './ToolsApp.vue'
+import AboutApp from './AboutApp.vue'
+import { hub, pages as toolPages } from './data/tools'
+import { about, education, pages as aboutPages, socials } from './data/about'
+import { PROJECTS_COUNT } from './data/about/facts'
+import { projects } from './data/about/projects'
 
-export { pages, tools, hub } from './data/tools'
+if (projects.length !== PROJECTS_COUNT) {
+  throw new Error(`Проектов в списке ${projects.length}, а в facts.js указано ${PROJECTS_COUNT}`)
+}
+
+const renderPage = Root => path => renderToString(buildApp(createSSRApp, Root, { path }))
 
 export const render = () => renderToString(buildApp(createSSRApp, App))
-export const renderTools = path => renderToString(buildApp(createSSRApp, ToolsApp, { path }))
+
+// Разделы сайта: заготовка из vue.config.js, главная страница раздела и все его страницы.
+export const sections = [
+  { blank: 'tools.html', hub, pages: toolPages, hubType: 'CollectionPage', render: renderPage(ToolsApp) },
+  {
+    blank: 'about.html', hub: about, pages: aboutPages, hubType: 'ProfilePage', render: renderPage(AboutApp),
+    person: {
+      birthDate: '2003-06-21',
+      jobTitle: ['Бизнес-трекер', 'Бизнес-консультант'],
+      worksFor: { '@type': 'Organization', name: 'Astana Hub' },
+      alumniOf: { '@type': 'EducationalOrganization', name: education[1].title.replace(/\u00a0/g, ' ') },
+      sameAs: socials.map(([, url]) => url)
+    }
+  }
+]

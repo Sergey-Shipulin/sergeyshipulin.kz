@@ -1,12 +1,10 @@
+import { catalog } from './catalog'
+
 const checked = text => ({ status: 'ok', label: 'Проверенная', text })
 const working = text => ({ status: 'warn', label: 'Рабочая', text })
 
 export default {
-  key: 'canvas',
-  path: '/tools/product-canvas/',
-  name: 'Product Canvas',
-  summary: 'Собрать продукт на одной странице и увидеть, что не доказано',
-  situation: 'Основатель, продавец и разработчик описывают три разных продукта',
+  ...catalog.canvas,
   example: { title: 'Гипотеза', text: 'Пекарни платят за скорость, а не за низкую цену' },
   metaTitle: 'Product Canvas: 12 блоков, пример заполнения и шаблон — Сергей Шипулин',
   description: 'Product Canvas на русском: двенадцать ячеек, порядок заполнения, пример сервиса для пекарен, частые ошибки, чек-лист и шаблон.',

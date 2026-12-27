@@ -1,6 +1,10 @@
 <script setup>
+import PageCrumbs from '../PageCrumbs.vue'
+
+// parents — страницы между главной и текущей: [{ name, path }]
 defineProps({
-  crumb: { type: String, default: '' },
+  crumb: { type: String, required: true },
+  parents: { type: Array, default: () => [] },
   title: { type: String, required: true },
   accent: { type: String, required: true },
   lead: { type: String, required: true }
@@ -10,11 +14,7 @@ defineProps({
 <template>
   <section class="hero tool-hero">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Хлебные крошки">
-        <a href="/">Главная</a><span aria-hidden="true">/</span>
-        <template v-if="crumb"><a href="/tools/">Инструменты</a><span aria-hidden="true">/</span></template>
-        <span aria-current="page">{{ crumb || 'Инструменты' }}</span>
-      </nav>
+      <PageCrumbs :parents="parents" :current="crumb" />
       <div v-spot class="tool-hero-card spot">
         <div class="tool-intro">
           <h1>{{ title }} <span class="accent-word">{{ accent }}</span></h1>

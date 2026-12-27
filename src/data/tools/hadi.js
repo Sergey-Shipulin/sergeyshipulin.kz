@@ -1,12 +1,10 @@
+import { catalog } from './catalog'
+
 const confirmed = text => ({ status: 'ok', label: 'Подтвердилась', text })
 const rejected = text => ({ status: 'bad', label: 'Не подтвердилась', text })
 
 export default {
-  key: 'hadi',
-  path: '/tools/hadi/',
-  name: 'HADI-циклы',
-  summary: 'Проверить идею за неделю и не спорить о результате',
-  situation: 'Продажи выросли, и никто не знает почему',
+  ...catalog.hadi,
   example: { title: 'Проверка', text: 'Порог 3 оплаты из 13 звонков, получили 3' },
   metaTitle: 'HADI-циклы: как проверять гипотезы за неделю, пример и шаблон — Сергей Шипулин',
   description: 'HADI-цикл: гипотеза, действие, данные, вывод. Как записать порог успеха, пример месяца из пяти проверок, частые ошибки, чек-лист и шаблон.',
