@@ -27,23 +27,29 @@ function fillPage(template, html) {
   return template.replace(SLOT, () => `<div id="app">${html}</div>`)
 }
 
+// Неразрывные пробелы нужны только в вёрстке: в мета-тегах и микроразметке они обычные.
+const plain = text => text.replace(/\u00a0/g, ' ')
+
 // Свои заголовок, описание, адрес и микроразметка вместо данных главной.
-function pageHead(template, page, { hub, hubType, person }) {
+function pageHead(template, page, { hub, hubType, person, articles }) {
+  const title = plain(page.metaTitle)
+  const description = plain(page.description)
   const url = SITE + page.path
   const crumbs = [['Главная', SITE + '/'], [hub.name, SITE + hub.path]]
-  if (page !== hub) crumbs.push([page.name, url])
+  if (page !== hub) crumbs.push([plain(page.name), url])
   const author = { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Сергей Шипулин', url: `${SITE}/` }
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': page === hub ? hubType : 'WebPage',
+        '@type': page === hub ? hubType : articles ? 'Article' : 'WebPage',
         '@id': url,
         url,
-        name: page.metaTitle,
-        description: page.description,
+        name: title,
+        description,
         inLanguage: 'ru',
         isPartOf: { '@id': `${SITE}/#website` },
+        ...(page !== hub && articles ? { headline: title, image: `${SITE}/og-image.jpg`, mainEntityOfPage: url, ...articles } : {}),
         ...(page === hub && person ? { mainEntity: { ...author, image: `${SITE}/sergey-portrait.png`, ...person } } : { author })
       },
       {
@@ -53,12 +59,12 @@ function pageHead(template, page, { hub, hubType, person }) {
     ]
   }
   return [
-    [/(<title>)[^<]*(<\/title>)/, page.metaTitle],
-    [/(<meta name="description" content=")[^"]*(")/, page.description],
+    [/(<title>)[^<]*(<\/title>)/, title],
+    [/(<meta name="description" content=")[^"]*(")/, description],
     [/(<link rel="canonical" href=")[^"]*(")/, url],
     [/(<meta property="og:url" content=")[^"]*(")/, url],
-    [/(<meta property="og:title" content=")[^"]*(")/, page.metaTitle],
-    [/(<meta property="og:description" content=")[^"]*(")/, page.description],
+    [/(<meta property="og:title" content=")[^"]*(")/, title],
+    [/(<meta property="og:description" content=")[^"]*(")/, description],
     [/(<script type="application\/ld\+json">)[\s\S]*?(<\/script>)/, JSON.stringify(schema)]
   ].reduce((text, [pattern, value]) => replaceOnce(text, pattern, value), template)
 }

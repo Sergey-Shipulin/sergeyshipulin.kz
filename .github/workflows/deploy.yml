@@ -37,3 +37,6 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Сообщить поисковикам об обновлении. Сбой здесь публикацию не ломает.
+      - run: node scripts/indexnow.js
+        continue-on-error: true

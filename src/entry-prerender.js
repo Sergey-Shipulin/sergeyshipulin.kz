@@ -19,7 +19,7 @@ export const render = () => renderToString(buildApp(createSSRApp, App))
 
 // Разделы сайта: заготовка из vue.config.js, главная страница раздела и все его страницы.
 export const sections = [
-  { blank: 'tools.html', hub, pages: toolPages, hubType: 'CollectionPage', render: renderPage(ToolsApp) },
+  { blank: 'tools.html', hub, pages: toolPages, hubType: 'CollectionPage', articles: { datePublished: '2026-12-26' }, render: renderPage(ToolsApp) },
   {
     blank: 'about.html', hub: about, pages: aboutPages, hubType: 'ProfilePage', render: renderPage(AboutApp),
     person: {

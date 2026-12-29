@@ -483,7 +483,7 @@ a.home-tool:hover { transform: translateY(-4px); }
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 32px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .contact-side {
     position: relative; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
-    background: linear-gradient(180deg, rgba(11,10,14,.5) 0%, rgba(11,10,14,.92) 100%), url('../images/image1.png') center / cover;
+    background: linear-gradient(180deg, rgba(11,10,14,.5) 0%, rgba(11,10,14,.92) 100%), url('../images/contact-bg.jpg') center / cover;
 }
 .contact-side::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(80% 60% at 0% 100%, rgba(191,0,255,.35), transparent 70%); }
 .contact-side > * { position: relative; z-index: 1; }
