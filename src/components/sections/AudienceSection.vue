@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import { useWindowEvent } from '../../composables/useWindowEvent'
+import { topicLinks } from '../../data/topics/links'
 import BaseIcon from '../ui/BaseIcon.vue'
 
 const tabs = [
@@ -100,6 +101,11 @@ onMounted(() => {
             <div v-spot class="ps-card solution spot"><div class="ps-label">Решение</div><p>{{ tab.solution }}</p></div>
           </div>
         </div>
+      </div>
+      <div class="topic-links">
+        <a v-for="topic in topicLinks" :key="topic.path" v-reveal v-spot class="card spot" :href="topic.path">
+          <h3>{{ topic.name }}</h3><p>{{ topic.teaser }}</p><span class="more">Что делать →</span>
+        </a>
       </div>
     </div>
   </section>

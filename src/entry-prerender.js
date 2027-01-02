@@ -4,10 +4,12 @@ import { buildApp } from './app'
 import App from './App.vue'
 import ToolsApp from './ToolsApp.vue'
 import AboutApp from './AboutApp.vue'
+import TopicsApp from './TopicsApp.vue'
 import { hub, pages as toolPages } from './data/tools'
 import { about, education, pages as aboutPages, socials } from './data/about'
 import { PROJECTS_COUNT } from './data/about/facts'
 import { projects } from './data/about/projects'
+import { topics } from './data/topics'
 
 if (projects.length !== PROJECTS_COUNT) {
   throw new Error(`Проектов в списке ${projects.length}, а в facts.js указано ${PROJECTS_COUNT}`)
@@ -29,5 +31,7 @@ export const sections = [
       alumniOf: { '@type': 'EducationalOrganization', name: education[1].title.replace(/\u00a0/g, ' ') },
       sameAs: socials
     }
-  }
+  },
+  // у этих страниц нет общей главной: они лежат сразу под главной сайта
+  { blank: 'topics.html', pages: topics, render: renderPage(TopicsApp) }
 ]

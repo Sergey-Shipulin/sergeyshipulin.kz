@@ -1,6 +1,6 @@
 // Вписывает готовый HTML в страницы dist, чтобы поисковики и превью ссылок
-// видели текст без выполнения JavaScript. Из заготовок dist/tools.html и dist/about.html
-// делает страницы /tools/… и /about/… и собирает sitemap.xml.
+// видели текст без выполнения JavaScript. Из заготовок dist/tools.html, dist/about.html и dist/topics.html
+// делает внутренние страницы и собирает sitemap.xml.
 const { execFileSync } = require('child_process')
 const fs = require('fs')
 const path = require('path')
@@ -15,6 +15,7 @@ const SLOT = '<div id="app"></div>'
 const HOME_SOURCES = ['public/index.html', 'src/components/sections', 'src/data/quiz.js']
 const TOOL_FILES = { 'goal-setting': 'goals', 'product-canvas': 'canvas', 'traction-map': 'traction' }
 function pageSources(page) {
+  if (page.source) return [page.source]
   const [, section, name] = page.path.split('/')
   const file = path.join('src', 'data', section, `${TOOL_FILES[name] || name || 'index'}.js`)
   if (!fs.existsSync(path.join(root, file))) throw new Error(`Не найден файл страницы ${page.path}: ${file}`)
@@ -49,7 +50,8 @@ function pageHead(template, page, { hub, hubType, person, articles }) {
   const title = plain(page.metaTitle)
   const description = plain(page.description)
   const url = SITE + page.path
-  const crumbs = [['Главная', SITE + '/'], [hub.name, SITE + hub.path]]
+  const crumbs = [['Главная', SITE + '/']]
+  if (hub) crumbs.push([hub.name, SITE + hub.path])
   if (page !== hub) crumbs.push([plain(page.name), url])
   const author = { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Сергей Шипулин', url: `${SITE}/` }
   const schema = {

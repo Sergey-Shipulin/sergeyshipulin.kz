@@ -16,6 +16,8 @@ npm run lint       # проверка кода
 - `src/data/` — вопросы теста, пункты меню, иконки
 - `src/data/tools/` — тексты раздела «Инструменты» (`/tools/`), по файлу на страницу;
   страницы собирает `src/ToolsApp.vue` из блоков в `src/components/tools/`
+- `src/data/topics/` — страницы о частых проблемах (`/malo-zayavok/` и другие): `links.js` — адреса и названия,
+  `index.js` — тексты; страницу собирает `src/TopicsApp.vue`;
 - `src/data/about/` — раздел «Обо мне» (`/about/`): `index.js` — опыт, навыки, мероприятия и СМИ,
   `projects.js` — проекты, `documents.js` — письма и сертификаты, `facts.js` — цифры;
   страницы собирает `src/AboutApp.vue` из `src/components/about/`

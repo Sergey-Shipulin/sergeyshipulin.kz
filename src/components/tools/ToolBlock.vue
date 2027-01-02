@@ -15,7 +15,7 @@ defineProps({ block: { type: Object, required: true } })
     <div v-for="[title, text] in block.items" :key="title" v-reveal v-spot class="card spot"><h3>{{ title }}</h3><p>{{ text }}</p></div>
   </div>
 
-  <div v-else-if="block.type === 'steps'" class="tool-grid tool-list accent" :style="{ '--cols': block.items.length }">
+  <div v-else-if="block.type === 'steps'" class="tool-grid tool-list accent" :class="{ long: block.items.length > 4 }" :style="{ '--cols': block.items.length }">
     <div v-for="([title, text], i) in block.items" :key="title" v-reveal class="card" :class="{ hot: i === block.hot }"><h3>{{ title }}</h3><p>{{ text }}</p></div>
   </div>
 
