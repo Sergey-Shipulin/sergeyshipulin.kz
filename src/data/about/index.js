@@ -48,7 +48,7 @@ export const skills = typo([
   { title: 'Бизнес', text: 'Бизнес-трекинг, Customer Development, стратегическое планирование, продажи, маркетинг' },
   { title: 'Управление', text: 'Команды, Agile, найм, бюджет, KPI, техническая документация' },
   { title: 'Разработка', text: 'PHP, Laravel, Vue.js, JavaScript, MySQL, REST API, WordPress, Linux, Nginx, Git' },
-  { title: 'AI', text: 'AI-инструменты в бизнесе и стартапах, AI-воркшопы' },
+  { title: 'AI', text: 'AI-инструменты в малом бизнесе, AI-воркшопы' },
   { title: 'Мероприятия и обучение', text: 'Хакатоны, публичные выступления, менторство' },
   { title: 'Инструменты', text: 'Jira, Figma, Google Workspace' }
 ])

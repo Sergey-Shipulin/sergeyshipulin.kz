@@ -549,6 +549,7 @@ a.home-tool:hover { transform: translateY(-4px); }
 .footer .wrap { display: flex; align-items: center; gap: 20px 48px; flex-wrap: wrap; color: var(--dim); font-size: 14px; }
 .footer nav { display: flex; gap: 22px; flex-wrap: wrap; padding-right: 72px; } /* место под кнопку чата */
 .footer nav a:hover { color: var(--text); }
+.footer-note { flex-basis: 100%; padding-right: 72px; font-size: 13px; }
 
 /* ---------- Sticky mobile CTA ---------- */
 .sticky-cta {
@@ -754,7 +755,7 @@ a.home-tool:hover { transform: translateY(-4px); }
     .review > div:last-child { width: 100%; }
     .sticky-cta { display: flex; }
     .footer { padding-bottom: 110px; }
-    .footer nav { padding-right: 0; }
+    .footer nav, .footer-note { padding-right: 0; }
 }
 /* Phone */
 @media (max-width: 600px) {
