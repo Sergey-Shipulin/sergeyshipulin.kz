@@ -538,8 +538,8 @@ a.home-tool:hover { transform: translateY(-4px); }
 
 /* ---------- Footer ---------- */
 .footer { margin-top: 96px; padding: 32px 0 40px; border-top: 1px solid var(--line); }
-.footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--dim); font-size: 14px; }
-.footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.footer .wrap { display: flex; align-items: center; gap: 20px 48px; flex-wrap: wrap; color: var(--dim); font-size: 14px; }
+.footer nav { display: flex; gap: 22px; flex-wrap: wrap; padding-right: 72px; } /* место под кнопку чата */
 .footer nav a:hover { color: var(--text); }
 
 /* ---------- Sticky mobile CTA ---------- */
@@ -751,6 +751,7 @@ a.home-tool:hover { transform: translateY(-4px); }
     .review > div:last-child { width: 100%; }
     .sticky-cta { display: flex; }
     .footer { padding-bottom: 110px; }
+    .footer nav { padding-right: 0; }
 }
 /* Phone */
 @media (max-width: 600px) {
