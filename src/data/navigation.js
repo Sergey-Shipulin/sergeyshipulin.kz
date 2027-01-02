@@ -1,7 +1,15 @@
 export const TOOLS_PATH = '/tools/'
 export const ABOUT_PATH = '/about/'
 export const BLOG_URL = 'https://blog.sergeyshipulin.kz/'
-export const BRANDBOOK_URL = 'https://drive.google.com/file/d/1fkggsApVy3jXGj5x4CCxKCsaqfsuvHvr/view?usp=sharing'
+
+// PDF на Google Диске, показываются в подвале
+const drive = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`
+export const documents = [
+  { href: drive('1Km74Q_fPXgDAxn5OpQbzWyuH-7x1_0kB'), label: 'Презентация' },
+  { href: drive('1x0USbFx2Fn2M7MbMW3RN7Z9vro9rHGYp'), label: 'CV' },
+  { href: drive('1he_8rWMmOvS3RxkXMr-UNBtLtHp760I_'), label: 'Коммерческое предложение' },
+  { href: drive('1fkggsApVy3jXGj5x4CCxKCsaqfsuvHvr'), label: 'Брендбук' }
+]
 
 const links = [
   { href: '#audience', label: 'Для кого' },
