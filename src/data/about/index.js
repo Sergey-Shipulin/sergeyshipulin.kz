@@ -29,7 +29,7 @@ export const steps = typo([
   { years: '2022 – 2024', title: 'Технический директор и основатель', text: 'Построил технический отдел с нуля в Ozimiz, основал digital-агентство Seniora Web.' },
   { years: '2023 – 2025', title: 'Руководитель разработки', text: 'Команда из 5 человек в NetDev: порталы и дашборды для бизнеса и госсектора.' },
   { years: 'С 2025', title: 'Бизнес-трекер', text: 'Помогаю предпринимателям выбрать одну цель, найти ограничение и проверить гипотезы спринтами.', hot: true },
-  { years: 'С 2025', title: 'Менеджер Astana Hub', text: 'Развиваю стартап-экосистему Алматинской области: хакатоны, питч-сессии, обучение.' }
+  { years: 'С 2025', title: 'Региональный менеджер Astana Hub', text: 'Развиваю стартап-экосистему Алматинской области: хакатоны, питч-сессии, обучение.' }
 ])
 
 export const jobs = typo([
@@ -53,7 +53,7 @@ export const skills = typo([
 ])
 
 export const education = typo([
-  { label: '2026 – 2030', title: 'Московский университет «Синергия»', text: 'Высшее, менеджмент: управление проектами' },
+  { label: '2026 – 2030', title: 'Московский университет «Синергия»', text: 'Бакалавриат, менеджмент: управление проектами' },
   { label: '2019 – 2023', title: 'Инновационный технический колледж, Алматы', text: 'Техник по защите информации' },
   { label: 'Языки', title: 'Русский, казахский, английский' }
 ])
@@ -89,23 +89,31 @@ export const media = typo([
 export const personal = typo([
   ['Дата рождения', '21 июня 2003'],
   ['Город', 'Конаев, Казахстан'],
-  ['Рост', '176 см']
+  ['Семейное положение', 'Холост'],
+  ['Водительские права', 'Нет'],
+  ['Рост', '177 см'],
+  ['Вес', '68 кг'],
+  ['Цвет глаз', 'Серые'],
+  ['Цвет волос', 'Брюнет (каштановый цвет)'],
+  ['Группа крови', 'II положительная'],
+  ['Тип личности', 'ENTJ-A (Commander)']
 ])
 export const values = ['Люди', 'Гибкость', 'Результат', 'Отношения', 'Решимость', 'Обучаемость']
-export const gear = [
-  ['Ноутбук', 'MacBook Pro 16, M1 Pro'],
-  ['Телефон', 'iPhone 14 Pro Max'],
-  ['Планшет', 'iPad 10'],
-  ['Часы', 'Apple Watch Series 7'],
-  ['Наушники', 'AirPods Pro 2']
-]
+export const gear = typo([
+  { kind: 'Телефон', model: 'iPhone 14 Pro Max', specs: '128 GB, чёрный' },
+  { kind: 'Ноутбук', model: 'MacBook Pro 16.2″', specs: 'M1 Pro, 32 GB, 512 GB, серебристый' },
+  { kind: 'Планшет', model: 'iPad 10', specs: 'A14, 128 GB, Wi-Fi, синий' },
+  { kind: 'Часы', model: 'Apple Watch Series 7', specs: '41 mm, зелёный' },
+  { kind: 'Наушники', model: 'AirPods Pro 2', specs: 'Lightning' }
+])
 
+// Профили для микроразметки. На страницах кнопки соцсетей ведут на Taplink (utils/taplink.js).
 export const socials = [
-  ['Telegram-канал', 'https://t.me/shipulin_prime_channel'],
-  ['Telegram', 'https://t.me/shipulin_prime'],
-  ['Instagram', 'https://www.instagram.com/shipulin_prime'],
-  ['LinkedIn', 'https://www.linkedin.com/in/shipulinprime'],
-  ['Threads', 'https://www.threads.com/@shipulin_prime'],
-  ['TikTok', 'https://www.tiktok.com/@shipulin_prime'],
-  ['GitHub', 'https://github.com/Sergey-Shipulin']
+  { name: 'Telegram-канал', key: 'telegram_channel', profile: 'https://t.me/shipulin_prime_channel' },
+  { name: 'Telegram', key: 'telegram', profile: 'https://t.me/shipulin_prime' },
+  { name: 'Instagram', key: 'instagram', profile: 'https://www.instagram.com/shipulin_prime' },
+  { name: 'LinkedIn', key: 'linkedin', profile: 'https://www.linkedin.com/in/shipulinprime' },
+  { name: 'Threads', key: 'threads', profile: 'https://www.threads.com/@shipulin_prime' },
+  { name: 'TikTok', key: 'tiktok', profile: 'https://www.tiktok.com/@shipulin_prime' },
+  { name: 'GitHub', key: 'github', profile: 'https://github.com/Sergey-Shipulin' }
 ]

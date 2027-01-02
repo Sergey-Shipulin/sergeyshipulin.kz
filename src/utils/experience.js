@@ -1,11 +1,8 @@
-// Стаж в IT считается сам: первая работа — февраль 2021 года,
-// поэтому каждый год 1 февраля число увеличивается на единицу.
-const CAREER_START = { year: 2021, month: 2 }
+// Стаж в IT считается сам: работаю с 2021 года,
+// поэтому каждый год 1 января число увеличивается на единицу.
+const CAREER_START_YEAR = 2021
 
-export function experienceYears(now = new Date()) {
-  const years = now.getFullYear() - CAREER_START.year
-  return now.getMonth() + 1 < CAREER_START.month ? years - 1 : years
-}
+export const experienceYears = (now = new Date()) => now.getFullYear() - CAREER_START_YEAR
 
 const plural = n => {
   if (n % 100 >= 11 && n % 100 <= 14) return 'лет'
@@ -13,8 +10,8 @@ const plural = n => {
   return n % 10 >= 2 && n % 10 <= 4 ? 'года' : 'лет'
 }
 
-// Готовая подпись для страниц: «5+ лет»
+// Готовая подпись для страниц: «6 лет»
 export function experienceLabel(now) {
   const years = experienceYears(now)
-  return `${years}+\u00a0${plural(years)}`
+  return `${years}\u00a0${plural(years)}`
 }

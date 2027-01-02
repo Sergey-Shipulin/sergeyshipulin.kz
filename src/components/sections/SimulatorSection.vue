@@ -2,7 +2,6 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { toast } from '../../composables/useUi'
 import { confetti } from '../../utils/confetti'
-import { goal } from '../../utils/goal'
 import { createSimulatorCanvas, MAX, MIN } from '../../utils/simulatorCanvas'
 
 const START = [
@@ -72,7 +71,6 @@ function sprint(e) {
   addLog(`Спринт ${sprints}: <b>${stage.name}</b> ${from} → ${stage.cap}. Выход: ${before} → <b>${output.value}</b> клиентов/нед.` +
     (moved ? ` Ограничение сместилось — теперь это <b>${stages[neck.value].name}</b>.` : ' Ограничение пока здесь же.'))
   if (moved) confetti(e.currentTarget)
-  goal('sim_sprint')
 }
 
 function reset() {

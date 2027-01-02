@@ -1,5 +1,6 @@
 <script setup>
 import { about, findPage, projectsPage } from './data/about'
+import { providePage } from './utils/taplink'
 import PageShell from './components/PageShell.vue'
 import AboutPage from './components/about/AboutPage.vue'
 import ProjectsPage from './components/about/ProjectsPage.vue'
@@ -9,6 +10,7 @@ import './assets/styles/about.css'
 
 const props = defineProps({ path: { type: String, required: true } })
 const page = findPage(props.path)
+providePage(page.path)
 </script>
 
 <template>

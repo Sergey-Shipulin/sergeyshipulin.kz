@@ -1,5 +1,6 @@
 <script setup>
 import { about, documentsPage, education, gear, jobs, personal, projectsPage, skills, socials, steps, values, events, media } from '../../data/about'
+import { useTaplink } from '../../utils/taplink'
 import { facts } from '../../data/about/facts'
 import BaseIcon from '../ui/BaseIcon.vue'
 import PageCrumbs from '../PageCrumbs.vue'
@@ -7,6 +8,7 @@ import ToolSection from '../tools/ToolSection.vue'
 import LinkList from './LinkList.vue'
 import portrait from '../../assets/images/sergey-portrait.webp'
 
+const taplink = useTaplink()
 const numbers = [
   [facts.experience, 'в\u00a0IT'],
   [facts.projects, 'проекта для бизнеса и\u00a0госсектора'],
@@ -78,18 +80,20 @@ const numbers = [
   </ToolSection>
 
   <ToolSection eyebrow="Личное" title="Немного о себе">
-    <div class="about-grid">
+    <div class="about-grid two">
       <div v-reveal class="card">
         <h3>Факты</h3>
         <dl class="about-facts"><div v-for="[k, v] in personal" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></div></dl>
       </div>
-      <div v-reveal class="card">
-        <h3>Ценности</h3>
-        <ul class="about-tags"><li v-for="v in values" :key="v">{{ v }}</li></ul>
-      </div>
-      <div v-reveal class="card">
-        <h3>Рабочая техника</h3>
-        <dl class="about-facts"><div v-for="[k, v] in gear" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></div></dl>
+      <div class="about-stack">
+        <div v-reveal class="card">
+          <h3>Рабочая техника</h3>
+          <dl class="about-facts"><div v-for="g in gear" :key="g.kind"><dt>{{ g.kind }}</dt><dd>{{ g.model }}<small>{{ g.specs }}</small></dd></div></dl>
+        </div>
+        <div v-reveal class="card">
+          <h3>Ценности</h3>
+          <ul class="about-tags"><li v-for="v in values" :key="v">{{ v }}</li></ul>
+        </div>
       </div>
     </div>
   </ToolSection>
@@ -104,7 +108,7 @@ const numbers = [
       </a>
     </div>
     <nav class="about-tags" aria-label="Социальные сети">
-      <a v-for="[name, url] in socials" :key="name" :href="url" target="_blank" rel="noopener me">{{ name }}</a>
+      <a v-for="s in socials" :key="s.key" :href="taplink(s.key, 'about_links')" target="_blank" rel="noopener">{{ s.name }}</a>
     </nav>
   </ToolSection>
 </template>

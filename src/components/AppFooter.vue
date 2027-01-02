@@ -1,9 +1,11 @@
 <script setup>
 import { PHONE } from '../config'
 import { sectionLinks } from '../data/navigation'
+import { useTaplink } from '../utils/taplink'
 
 const props = defineProps({ home: Boolean })
 const links = sectionLinks(props.home)
+const taplink = useTaplink()
 </script>
 
 <template>
@@ -14,7 +16,7 @@ const links = sectionLinks(props.home)
         <a v-for="link in links" :key="link.href" :href="link.href">{{ link.label }}</a>
         <a :href="PHONE.href">{{ PHONE.label }}</a>
         <a href="mailto:info@sergeyshipulin.kz">info@sergeyshipulin.kz</a>
-        <a href="https://t.me/shipulin_prime_channel" target="_blank" rel="noopener">Telegram-канал</a>
+        <a :href="taplink('telegram_channel', 'footer')" target="_blank" rel="noopener">Telegram-канал</a>
       </nav>
     </div>
   </footer>

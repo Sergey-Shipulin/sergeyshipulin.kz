@@ -1,5 +1,6 @@
 <script setup>
 import CycleStepper from '../CycleStepper.vue'
+import InterviewVideo from '../InterviewVideo.vue'
 
 const checklist = [
   'определяете одну измеримую цель',
@@ -15,14 +16,7 @@ const checklist = [
     <div class="wrap">
       <div class="tracking">
         <div v-reveal class="video-frame">
-          <iframe
-            src="https://www.youtube.com/embed/t21nfEWAOjM?si=-i9ZjvNarl-Nef3M"
-            title="Что такое бизнес-трекинг"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+          <InterviewVideo />
         </div>
         <div v-reveal class="tracking-copy" style="--d:.1s">
           <div class="eyebrow">Метод</div>

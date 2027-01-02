@@ -1,14 +1,16 @@
 <script setup>
 import { PHONE } from '../../config'
+import { useTaplink } from '../../utils/taplink'
 import LeadForm from '../LeadForm.vue'
 import instagram from '../../assets/icons/instagram.svg'
 import telegram from '../../assets/icons/telegram.svg'
 import linkedin from '../../assets/icons/linkedin.svg'
 
+const taplink = useTaplink()
 const socials = [
-  { label: 'Instagram', href: 'https://www.instagram.com/shipulin_prime', icon: instagram },
-  { label: 'Telegram', href: 'https://t.me/shipulin_prime', icon: telegram },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/shipulinprime', icon: linkedin }
+  { label: 'Instagram', href: taplink('instagram', 'contact'), icon: instagram },
+  { label: 'Telegram', href: taplink('telegram', 'contact'), icon: telegram },
+  { label: 'LinkedIn', href: taplink('linkedin', 'contact'), icon: linkedin }
 ]
 </script>
 

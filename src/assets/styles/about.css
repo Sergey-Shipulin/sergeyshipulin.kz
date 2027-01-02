@@ -50,6 +50,8 @@
 .about-facts div + div { border-top: 1px solid var(--line); }
 .about-facts dt { color: var(--muted); }
 .about-facts dd { margin: 0; text-align: right; }
+.about-facts small { display: block; color: var(--muted); font-size: 14px; }
+.about-stack { display: grid; gap: 20px; align-content: start; }
 
 .about-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .about-tags > * { padding: 9px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-2); font-size: 14px; font-weight: 600; line-height: 1.4; }

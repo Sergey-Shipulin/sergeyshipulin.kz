@@ -3,19 +3,6 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <% if (NODE_ENV === 'production') { %>
-    <!-- Yandex.Metrika counter (только в продакшен-сборке) -->
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106309162', 'ym');
-        ym(106309162, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true, webvisor:true});
-    </script>
-    <!-- /Yandex.Metrika counter -->
-    <% } %>
     <script>document.documentElement.classList.add('js')</script>
     <title>Бизнес-трекер и бизнес-консультант в Казахстане — Сергей Шипулин</title>
     <meta name="description" content="Сергей Шипулин — бизнес-трекер и консультант в Казахстане. Развитие бизнеса, стратегические сессии, поиск ключевого ограничения. Диагностика онлайн — бесплатно.">
@@ -32,7 +19,6 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Сергей Шипулин, бизнес-консультант и трекер">
     <meta name="twitter:card" content="summary_large_image">
-    <!-- Цены в микроразметке должны совпадать с PricingSection.vue -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -73,8 +59,8 @@
           "provider": { "@id": "https://sergeyshipulin.kz/#person" },
           "offers": [
             { "@type": "Offer", "name": "Диагностическая сессия", "price": 0, "priceCurrency": "KZT", "url": "https://sergeyshipulin.kz/#pricing" },
-            { "@type": "Offer", "name": "Системный трекинг", "url": "https://sergeyshipulin.kz/#pricing", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 550000, "priceCurrency": "KZT", "unitCode": "MON" } },
-            { "@type": "Offer", "name": "Стратегический трекинг", "url": "https://sergeyshipulin.kz/#pricing", "priceSpecification": { "@type": "UnitPriceSpecification", "price": 1000000, "priceCurrency": "KZT", "unitCode": "MON" } }
+            { "@type": "Offer", "name": "Системный трекинг", "url": "https://sergeyshipulin.kz/#pricing" },
+            { "@type": "Offer", "name": "Стратегический трекинг", "url": "https://sergeyshipulin.kz/#pricing" }
           ]
         }
       ]
@@ -90,7 +76,6 @@
   </head>
   <body>
     <noscript>
-      <% if (NODE_ENV === 'production') { %><div><img src="https://mc.yandex.ru/watch/106309162" style="position:absolute; left:-9999px;" alt=""></div><% } %>
       <p>Форма заявки, тест и калькулятор работают с JavaScript. Без него можно позвонить: <a href="tel:+77076634540">+7 (707) 663 45 40</a></p>
     </noscript>
     <div id="app"></div>

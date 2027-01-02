@@ -3,7 +3,6 @@ import { computed, nextTick, ref } from 'vue'
 import { about, projectsPage } from '../../data/about'
 import { projects, roles } from '../../data/about/projects'
 import { typo } from '../../utils/typography'
-import { goal } from '../../utils/goal'
 import BaseIcon from '../ui/BaseIcon.vue'
 import ToolHero from '../tools/ToolHero.vue'
 
@@ -22,7 +21,6 @@ function filter(key) {
 
 async function toggle(key) {
   opened.value = opened.value === key ? '' : key
-  if (opened.value) goal('project_open', { project: key })
   // раскрытая карточка занимает всю ширину и может уехать из вида
   await nextTick()
   document.getElementById(`project-${key}`).scrollIntoView({ block: 'nearest' })

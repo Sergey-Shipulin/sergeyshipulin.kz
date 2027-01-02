@@ -3,7 +3,6 @@ import { nextTick, ref } from 'vue'
 import { about, documentsPage } from '../../data/about'
 import { certificates, letters, thanksTall, thanksWide } from '../../data/about/documents'
 import { typo } from '../../utils/typography'
-import { goal } from '../../utils/goal'
 import ToolHero from '../tools/ToolHero.vue'
 import ToolSection from '../tools/ToolSection.vue'
 import DocCard from './DocCard.vue'
@@ -17,7 +16,6 @@ const shown = ref(null)
 
 async function open(doc) {
   shown.value = doc
-  goal('document_open', { document: doc.file })
   await nextTick()
   dialog.value.showModal()
 }

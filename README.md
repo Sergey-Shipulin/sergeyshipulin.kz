@@ -19,10 +19,11 @@ npm run lint       # проверка кода
 - `src/data/about/` — раздел «Обо мне» (`/about/`): `index.js` — опыт, навыки, мероприятия и СМИ,
   `projects.js` — проекты, `documents.js` — письма и сертификаты, `facts.js` — цифры;
   страницы собирает `src/AboutApp.vue` из `src/components/about/`
-- `src/utils/experience.js` — стаж в IT считается от февраля 2021 года и растёт сам
-- `src/config.js` — телефон, WhatsApp, Google Форма, номер Метрики
+- `src/utils/experience.js` — стаж в IT считается от 2021 года и сам растёт каждое 1 января
+- `src/utils/taplink.js` — ссылки соцсетей: все ведут на Taplink с UTM-метками страницы и кнопки
+- `src/config.js` — телефон, WhatsApp, Google Форма
 - `src/assets/styles/main.css` — общие стили, `tools.css` и `about.css` — стили разделов
-- `public/index.html` — заголовок, описание, микроразметка, счётчик Метрики (только в сборке)
+- `public/index.html` — заголовок, описание, микроразметка
 - `public/robots.txt` — файл для поисковиков, `sitemap.xml` создаётся при сборке
 - `public/404.html` — страница для несуществующих адресов
 - `scripts/indexnow.js` — после публикации сообщает Яндексу и Bing об обновлении
@@ -31,7 +32,7 @@ npm run lint       # проверка кода
   чтобы поисковики видели его без JavaScript. Код вне `onMounted` выполняется и в Node,
   поэтому `window` и `document` там недоступны (см. `isBrowser` в `src/utils/env.js`)
 
-Если меняете тарифы, обновите цены и в микроразметке `public/index.html`.
+Если меняете тарифы, обновите их и в микроразметке `public/index.html`.
 
 ## Публикация
 

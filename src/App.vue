@@ -1,6 +1,7 @@
 <script setup>
 import { ui } from './composables/useUi'
 import { useHashScroll } from './composables/useHashScroll'
+import { providePage } from './utils/taplink'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
 import MobileMenu from './components/MobileMenu.vue'
@@ -21,6 +22,7 @@ import ReviewsSection from './components/sections/ReviewsSection.vue'
 import FaqSection from './components/sections/FaqSection.vue'
 import ContactSection from './components/sections/ContactSection.vue'
 
+providePage('/')
 useHashScroll()
 </script>
 

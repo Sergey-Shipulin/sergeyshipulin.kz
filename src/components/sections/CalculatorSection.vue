@@ -3,8 +3,6 @@ import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { attachCalc } from '../../composables/useLead'
 import { reduceMotion } from '../../utils/env'
 
-const PRICE = 550000 // «Системный трекинг», ₸/мес
-
 const nf = new Intl.NumberFormat('ru-RU')
 const comma = n => String(n).replace('.', ',')
 const percent = n => comma(+n.toFixed(1)) + '%'
@@ -39,8 +37,7 @@ const r = computed(() => {
   const after = now * (1 + boost)
   const plus = after - now
   const profit = plus * values.margin / 100
-  const x = profit / PRICE
-  return { now, after, plus, profit, x, times: x >= 10 ? Math.round(x) : comma(x.toFixed(1)) }
+  return { now, after, plus, profit }
 })
 const hint = computed(() => `Например, конверсия ${percent(values.conv)} → ${percent(values.conv * (1 + values.boost / 100))}`)
 const summary = computed(() => `выручка ${money(r.value.now)}/мес, рост метрики +${values.boost}% → +${money(r.value.plus)}/мес`)
@@ -95,11 +92,6 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
           <div class="bars">
             <div class="bar-row"><div class="row"><span>Сейчас</span><b>{{ money(r.now) }}</b></div><div class="bar-track"><i :style="{ width: r.now / r.after * 100 + '%' }"></i></div></div>
             <div class="bar-row after"><div class="row"><span>После снятия ограничения</span><b>{{ money(r.after) }}</b></div><div class="bar-track"><i style="width:100%"></i></div></div>
-          </div>
-          <div class="payback" :class="{ low: r.x < 1 }">
-            <span class="x">{{ r.x >= 1 ? '×' + r.times : '—' }}</span>
-            <span v-if="r.x >= 1">Дополнительная прибыль в {{ r.times }} раза больше стоимости «Системного трекинга» (550 000 ₸/мес)</span>
-            <span v-else>При таких цифрах прирост прибыли меньше стоимости «Системного трекинга». Начните с <b>бесплатной диагностики</b> — она покажет реальный потенциал</span>
           </div>
           <a class="btn btn-primary" href="#contact" @click="attachCalc(summary)">Обсудить расчёт на диагностике</a>
           <p class="calc-note">Расчёт иллюстративный: он показывает, как рост одной ключевой метрики влияет на деньги. Реальный потенциал оцениваем на диагностике по цифрам вашего бизнеса.</p>

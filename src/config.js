@@ -2,7 +2,6 @@
 
 export const PHONE = { href: 'tel:+77076634540', label: '+7 (707) 663 45 40' }
 export const WHATSAPP_NUMBER = '77076634540'
-export const METRIKA_ID = 106309162
 
 // Политика конфиденциальности: Google Документ, доступ на чтение по ссылке
 export const PRIVACY_URL = 'https://docs.google.com/document/d/1tBh8UV7tdtSSMW0NdP_SBKJwe1daqCBoTpTWoY24mQ0/preview'
@@ -18,8 +17,6 @@ export const GOOGLE_FORM = {
     telegram: 'entry.1481861068',
     email: 'entry.294922373',
     plan: 'entry.278573818',
-    contact: 'entry.1160737847',
-    time: 'entry.1664162386',
     quiz: 'entry.1112790649',
     calc: 'entry.2079411903'
   }

@@ -4,7 +4,6 @@ import { PHONE, WHATSAPP_NUMBER } from '../config'
 import { ui } from '../composables/useUi'
 import { useWindowEvent } from '../composables/useWindowEvent'
 import { finePointer, reduceMotion } from '../utils/env'
-import { goal } from '../utils/goal'
 import BaseIcon from './ui/BaseIcon.vue'
 
 // Сообщения бота — свой html из этого файла; текст посетителя выводится как обычный текст.
@@ -16,7 +15,7 @@ const OPTIONS = [
   },
   {
     label: 'Сколько стоит?',
-    answer: 'Диагностическая сессия — <b>бесплатно</b>.<br>Системный трекинг — <b>550 000 ₸/мес</b>.<br>Стратегический трекинг — <b>1 000 000 ₸/мес</b>.<br>Минимальный срок работы — 3 месяца.',
+    answer: 'Диагностическая сессия — <b>бесплатно</b>.<br>Системный и стратегический трекинг — <b>по договорённости</b>: стоимость обсудим после диагностики.<br>Минимальный срок работы — 3 месяца.',
     action: { label: 'Смотреть тарифы', to: '#pricing' }
   },
   {
@@ -98,7 +97,6 @@ async function ask() {
   if (!text) return
   question.value = ''
   push({ who: 'user', text })
-  goal('chat_whatsapp')
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Здравствуйте, Сергей! ' + text)}`, '_blank', 'noopener')
   await say(`Открыл WhatsApp с вашим вопросом — осталось нажать «Отправить». Если удобнее, можно позвонить: <a href="${PHONE.href}" style="text-decoration:underline">${PHONE.label}</a>`)
 }
@@ -111,7 +109,6 @@ function hideTeaser() {
 watch(() => ui.chatOpen, open => {
   teaser.value = false
   if (!open) return
-  goal('chat_open')
   ui.chatSeen = true
   if (!started) start()
   if (finePointer) setTimeout(() => input.value?.focus({ preventScroll: true }), 350)
