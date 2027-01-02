@@ -50,7 +50,7 @@ const numbers = [
 
   <ToolSection eyebrow="Опыт" title="Где я работал">
     <ul v-reveal class="about-jobs">
-      <li v-for="j in jobs" :key="j.company">
+      <li v-for="j in jobs" :key="j.dates">
         <p class="dates" :class="{ now: j.now }">{{ j.dates }}</p>
         <div><h3>{{ j.role }}</h3><p class="company-name">{{ j.company }}</p></div>
         <p>{{ j.text }}</p>
