@@ -11,6 +11,20 @@ const tmp = path.join(root, 'node_modules', '.cache', 'prerender')
 const SITE = 'https://sergeyshipulin.kz'
 const SLOT = '<div id="app"></div>'
 
+// Файлы с содержимым страниц: по ним git знает дату последней правки для sitemap.xml.
+const HOME_SOURCES = ['public/index.html', 'src/components/sections', 'src/data/quiz.js']
+const TOOL_FILES = { 'goal-setting': 'goals', 'product-canvas': 'canvas', 'traction-map': 'traction' }
+function pageSources(page) {
+  const [, section, name] = page.path.split('/')
+  const file = path.join('src', 'data', section, `${TOOL_FILES[name] || name || 'index'}.js`)
+  if (!fs.existsSync(path.join(root, file))) throw new Error(`Не найден файл страницы ${page.path}: ${file}`)
+  return [file]
+}
+function lastChange(files) {
+  const date = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...files], { cwd: root, encoding: 'utf8' }).trim()
+  return date || new Date().toISOString()
+}
+
 function replaceOnce(text, pattern, value) {
   if (!pattern.test(text)) throw new Error(`В шаблоне страницы нет ${pattern}`)
   return text.replace(pattern, (_, before = '', after = '') => before + value + after)
@@ -49,7 +63,7 @@ function pageHead(template, page, { hub, hubType, person, articles }) {
         description,
         inLanguage: 'ru',
         isPartOf: { '@id': `${SITE}/#website` },
-        ...(page !== hub && articles ? { headline: title, image: `${SITE}/og-image.jpg`, mainEntityOfPage: url, ...articles } : {}),
+        ...(page !== hub && articles ? { headline: title, image: `${SITE}/og-image.jpg`, mainEntityOfPage: url, ...articles, dateModified: lastChange(pageSources(page)) } : {}),
         ...(page === hub && person ? { mainEntity: { ...author, image: `${SITE}/sergey-portrait.png`, ...person } } : { author })
       },
       {
@@ -93,7 +107,8 @@ async function main() {
   fs.rmSync(tmp, { recursive: true, force: true })
 
   const pages = sections.flatMap(s => s.pages)
-  const urls = ['/', ...pages.map(p => p.path)].map(p => `  <url>\n    <loc>${SITE}${p}</loc>\n  </url>\n`).join('')
+  const dated = [['/', HOME_SOURCES], ...pages.map(p => [p.path, pageSources(p)])]
+  const urls = dated.map(([p, files]) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${lastChange(files)}</lastmod>\n  </url>\n`).join('')
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`)
 
   console.log(`Готовый HTML вписан в главную и ${pages.length} страниц разделов`)

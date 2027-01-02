@@ -135,7 +135,6 @@ onBeforeUnmount(() => clearTimeout(teaserTimer))
     <button class="chat-fab" type="button" aria-label="Открыть чат с Сергеем" :aria-expanded="ui.chatOpen" aria-controls="chatPanel" @click="ui.chatOpen = !ui.chatOpen">
       <img src="../assets/images/sergey-avatar.jpg" alt="" width="60" height="60">
       <span class="online"></span>
-      <span class="chat-badge">1</span>
     </button>
     <div id="chatPanel" class="chat-panel" role="dialog" aria-label="Чат с Сергеем Шипулиным">
       <div class="chat-head">

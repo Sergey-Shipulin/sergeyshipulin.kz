@@ -116,5 +116,6 @@ export const socials = [
   'https://www.linkedin.com/in/shipulinprime',
   'https://www.threads.com/@shipulin_prime',
   'https://www.tiktok.com/@shipulin_prime',
-  'https://github.com/Sergey-Shipulin'
+  'https://github.com/Sergey-Shipulin',
+  'https://blog.sergeyshipulin.kz/'
 ]

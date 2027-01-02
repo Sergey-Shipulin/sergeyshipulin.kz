@@ -29,7 +29,7 @@ function onMove(e) {
         <div class="hero-grid"></div>
         <div class="hero-copy">
           <h1>
-            <span class="badge"><span class="badge-dot"></span>Сергей Шипулин</span>{{ ' ' }}
+            <span class="badge"><span class="badge-dot"></span>Бизнес-консультант для малого бизнеса</span>{{ ' ' }}
             <span data-split class="hero-title" :class="{ in: titleIn }">
               <template v-for="(word, i) in title" :key="word"><span class="w"><span :style="{ '--i': i }">{{ word }}</span></span>{{ ' ' }}</template>
               <em style="font-style:normal">
@@ -37,15 +37,15 @@ function onMove(e) {
               </em>
             </span>
           </h1>
-          <p v-reveal class="hero-lead" style="--d:.5s">Сфокусируемся на одной измеримой цели, выявим ключевое ограничение и запустим серию проверяемых гипотез до достижения результата.</p>
-          <div v-reveal class="hero-cta" style="--d:.65s">
+          <p v-reveal class="hero-lead" style="--d:.1s">Сфокусируемся на одной измеримой цели, выявим ключевое ограничение и запустим серию проверяемых гипотез до достижения результата.</p>
+          <div v-reveal class="hero-cta" style="--d:.15s">
             <a v-magnetic class="btn btn-primary magnetic" href="#contact">
               Пройти диагностическую сессию
               <BaseIcon name="arrow" class="arrow" />
             </a>
             <a class="btn btn-ghost" href="#quiz">Найти своё ограничение за 1 минуту</a>
           </div>
-          <div v-reveal class="hero-note" style="--d:.8s">
+          <div v-reveal class="hero-note" style="--d:.25s">
             <div class="icon-box"><BaseIcon name="target" /></div>
             <div>
               <strong>Диагностическая сессия — бесплатно</strong>
