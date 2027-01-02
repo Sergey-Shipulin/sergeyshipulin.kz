@@ -27,7 +27,7 @@ export const sections = [
       jobTitle: ['Бизнес-трекер', 'Бизнес-консультант'],
       worksFor: { '@type': 'Organization', name: 'Astana Hub' },
       alumniOf: { '@type': 'EducationalOrganization', name: education[1].title.replace(/\u00a0/g, ' ') },
-      sameAs: socials.map(s => s.profile)
+      sameAs: socials
     }
   }
 ]

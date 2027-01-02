@@ -55,8 +55,6 @@
 
 .about-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .about-tags > * { padding: 9px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-2); font-size: 14px; font-weight: 600; line-height: 1.4; }
-.about-tags a { transition: border-color .25s, background .25s; }
-.about-tags a:hover { border-color: rgba(191,0,255,.6); background: var(--accent-soft); }
 .card > h3 + .about-tags { margin-top: 20px; }
 
 /* ---------- Проекты ---------- */

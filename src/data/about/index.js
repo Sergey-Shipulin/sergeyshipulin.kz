@@ -107,13 +107,13 @@ export const gear = typo([
   { kind: 'Наушники', model: 'AirPods Pro 2', specs: 'Lightning' }
 ])
 
-// Профили для микроразметки. На страницах кнопки соцсетей ведут на Taplink (utils/taplink.js).
+// Профили для микроразметки. На страницах вместо них одна ссылка на Taplink (utils/taplink.js).
 export const socials = [
-  { name: 'Telegram-канал', key: 'telegram_channel', profile: 'https://t.me/shipulin_prime_channel' },
-  { name: 'Telegram', key: 'telegram', profile: 'https://t.me/shipulin_prime' },
-  { name: 'Instagram', key: 'instagram', profile: 'https://www.instagram.com/shipulin_prime' },
-  { name: 'LinkedIn', key: 'linkedin', profile: 'https://www.linkedin.com/in/shipulinprime' },
-  { name: 'Threads', key: 'threads', profile: 'https://www.threads.com/@shipulin_prime' },
-  { name: 'TikTok', key: 'tiktok', profile: 'https://www.tiktok.com/@shipulin_prime' },
-  { name: 'GitHub', key: 'github', profile: 'https://github.com/Sergey-Shipulin' }
+  'https://t.me/shipulin_prime_channel',
+  'https://t.me/shipulin_prime',
+  'https://www.instagram.com/shipulin_prime',
+  'https://www.linkedin.com/in/shipulinprime',
+  'https://www.threads.com/@shipulin_prime',
+  'https://www.tiktok.com/@shipulin_prime',
+  'https://github.com/Sergey-Shipulin'
 ]

@@ -500,13 +500,9 @@ a.home-tool:hover { transform: translateY(-4px); }
 .contact-side > * { position: relative; z-index: 1; }
 .contact-side h2 { font-size: clamp(28px, 3.4vw, 42px); }
 .contact-side p { color: #cfcbd6; margin-top: 16px; font-size: 18px; max-width: 420px; }
-.contact-links { display: grid; gap: 18px; }
+.contact-links { display: grid; gap: 18px; justify-items: start; }
 .contact-phone { font: 600 24px/1.2 var(--head); transition: color .2s; }
 .contact-phone:hover { color: var(--accent-light); }
-.socials { display: flex; gap: 10px; }
-.socials a { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; border: 1px solid var(--line-strong); background: rgba(255,255,255,.04); transition: background .25s, border-color .25s, transform .25s var(--ease); }
-.socials a:hover { background: var(--grad); border-color: transparent; transform: translateY(-3px) rotate(-6deg); }
-.socials img { width: 26px; height: 26px; }
 
 .form { position: relative; padding: 56px; display: grid; gap: 14px; align-content: center; }
 .form h3 { font-size: 22px; }

@@ -2,16 +2,9 @@
 import { PHONE } from '../../config'
 import { useTaplink } from '../../utils/taplink'
 import LeadForm from '../LeadForm.vue'
-import instagram from '../../assets/icons/instagram.svg'
-import telegram from '../../assets/icons/telegram.svg'
-import linkedin from '../../assets/icons/linkedin.svg'
+import BaseIcon from '../ui/BaseIcon.vue'
 
 const taplink = useTaplink()
-const socials = [
-  { label: 'Instagram', href: taplink('instagram', 'contact'), icon: instagram },
-  { label: 'Telegram', href: taplink('telegram', 'contact'), icon: telegram },
-  { label: 'LinkedIn', href: taplink('linkedin', 'contact'), icon: linkedin }
-]
 </script>
 
 <template>
@@ -26,9 +19,7 @@ const socials = [
           </div>
           <div class="contact-links">
             <a class="contact-phone" :href="PHONE.href">{{ PHONE.label }}</a>
-            <div class="socials">
-              <a v-for="s in socials" :key="s.label" :href="s.href" :aria-label="s.label" target="_blank" rel="noopener"><img :src="s.icon" alt=""></a>
-            </div>
+            <a class="btn btn-ghost" :href="taplink('contact')" target="_blank" rel="noopener">Все соцсети на Taplink <BaseIcon name="arrow" class="arrow" /></a>
           </div>
         </div>
         <LeadForm />

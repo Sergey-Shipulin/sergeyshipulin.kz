@@ -1,5 +1,5 @@
 <script setup>
-import { about, documentsPage, education, gear, jobs, personal, projectsPage, skills, socials, steps, values, events, media } from '../../data/about'
+import { about, documentsPage, education, gear, jobs, personal, projectsPage, skills, steps, values, events, media } from '../../data/about'
 import { useTaplink } from '../../utils/taplink'
 import { facts } from '../../data/about/facts'
 import BaseIcon from '../ui/BaseIcon.vue'
@@ -107,8 +107,6 @@ const numbers = [
         <h3>{{ documentsPage.name }}</h3><p>Рекомендации, сертификаты и&nbsp;благодарственные письма</p><span class="more">Смотреть документы →</span>
       </a>
     </div>
-    <nav class="about-tags" aria-label="Социальные сети">
-      <a v-for="s in socials" :key="s.key" :href="taplink(s.key, 'about_links')" target="_blank" rel="noopener">{{ s.name }}</a>
-    </nav>
+    <div><a class="btn btn-ghost" :href="taplink('about_links')" target="_blank" rel="noopener">Все соцсети на Taplink <BaseIcon name="arrow" class="arrow" /></a></div>
   </ToolSection>
 </template>
