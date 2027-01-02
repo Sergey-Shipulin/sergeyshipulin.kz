@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { attachCalc } from '../../composables/useLead'
 import { reduceMotion } from '../../utils/env'
+import { goal } from '../../utils/goal'
 
 const nf = new Intl.NumberFormat('ru-RU')
 const comma = n => String(n).replace('.', ',')
@@ -41,6 +42,12 @@ const r = computed(() => {
 })
 const hint = computed(() => `Например, конверсия ${percent(values.conv)} → ${percent(values.conv * (1 + values.boost / 100))}`)
 const summary = computed(() => `выручка ${money(r.value.now)}/мес, рост метрики +${values.boost}% → +${money(r.value.plus)}/мес`)
+
+// Цель отправляем один раз: ползунок меняет значения десятки раз подряд
+const stopUsed = watch(values, () => {
+  goal('calc_used')
+  stopUsed()
+})
 
 // Главная цифра плавно докручивается до нового значения.
 const shownPlus = ref(r.value.plus)

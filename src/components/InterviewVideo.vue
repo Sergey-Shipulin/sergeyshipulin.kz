@@ -1,5 +1,6 @@
 <script setup>
 import { nextTick, ref } from 'vue'
+import { goal } from '../utils/goal'
 import poster from '../assets/images/interview-cover.webp'
 
 // До нажатия показываем свою обложку: YouTube всегда ставит кадр, выбранный каналом.
@@ -12,6 +13,7 @@ const player = ref(null)
 
 async function play() {
   playing.value = true
+  goal('video_play', { video: TITLE })
   await nextTick()
   player.value.focus()
 }

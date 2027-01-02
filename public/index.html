@@ -4,6 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script>document.documentElement.classList.add('js')</script>
+    <% if (NODE_ENV === 'production') { %>
+    <!-- Яндекс.Метрика: только в сборке и только на самом сайте -->
+    <script>
+      if (location.hostname === 'sergeyshipulin.kz') {
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116886099', 'ym');
+        ym(116886099, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+      }
+    </script>
+    <% } %>
     <title>Бизнес-консультант для малого бизнеса в Казахстане — Сергей Шипулин</title>
     <meta name="description" content="Помогаю малому бизнесу в Казахстане расти: находим, что мешает продажам и прибыли, и проверяем решения по неделям. Первая диагностика онлайн — бесплатно.">
     <link rel="canonical" href="https://sergeyshipulin.kz/">

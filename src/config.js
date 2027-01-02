@@ -3,6 +3,9 @@
 export const PHONE = { href: 'tel:+77076634540', label: '+7 (707) 663 45 40' }
 export const WHATSAPP_NUMBER = '77076634540'
 
+// Счётчик Яндекс.Метрики, общий для сайта, блога и taplink. Тот же номер стоит в public/index.html
+export const METRIKA_ID = 116886099
+
 // Политика конфиденциальности: Google Документ, доступ на чтение по ссылке
 export const PRIVACY_URL = 'https://docs.google.com/document/d/1tBh8UV7tdtSSMW0NdP_SBKJwe1daqCBoTpTWoY24mQ0/preview'
 

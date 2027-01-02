@@ -1,5 +1,6 @@
 <script setup>
 import { hub, tools } from '../../data/tools'
+import { goal } from '../../utils/goal'
 import BaseIcon from '../ui/BaseIcon.vue'
 import ToolBlock from './ToolBlock.vue'
 import ToolGroups from './ToolGroups.vue'
@@ -17,14 +18,14 @@ const materials = [
 ]
 const jumps = [['#materials', 'Материалы'], ['#example', 'Пример'], ['#checklist', 'Чек-лист'], ['#contact', 'Заявка']]
 const others = tools.filter(t => t.key !== props.tool.key)
-
+const track = kind => goal('tool_material', { tool: props.tool.key, kind })
 </script>
 
 <template>
   <ToolHero :crumb="tool.name" :parents="[hub]" :title="tool.title" :accent="tool.accent" :lead="tool.lead">
     <template #actions>
-      <a class="btn btn-primary" :href="tool.links.template" target="_blank" rel="noopener">Скопировать шаблон</a>
-      <a class="btn btn-ghost" :href="tool.links.article" target="_blank" rel="noopener">Читать статью</a>
+      <a class="btn btn-primary" :href="tool.links.template" target="_blank" rel="noopener" @click="track('template')">Скопировать шаблон</a>
+      <a class="btn btn-ghost" :href="tool.links.article" target="_blank" rel="noopener" @click="track('article')">Читать статью</a>
     </template>
     <ToolVisual :name="tool.key" />
   </ToolHero>
@@ -35,7 +36,7 @@ const others = tools.filter(t => t.key !== props.tool.key)
 
   <ToolSection id="materials" eyebrow="Материалы" title="Разберитесь и примените">
     <div class="tool-grid tool-links" style="--cols: 4">
-      <a v-for="(m, i) in materials" :key="m.kind" v-reveal v-spot class="card spot" :class="{ hot: i === 0 }" :href="tool.links[m.kind]" target="_blank" rel="noopener">
+      <a v-for="(m, i) in materials" :key="m.kind" v-reveal v-spot class="card spot" :class="{ hot: i === 0 }" :href="tool.links[m.kind]" target="_blank" rel="noopener" @click="track(m.kind)">
         <h3>{{ m.title }}</h3><p>{{ m.text }}</p><span class="more"><span>{{ m.action }}</span> →</span>
       </a>
     </div>
@@ -47,7 +48,7 @@ const others = tools.filter(t => t.key !== props.tool.key)
 
   <ToolSection id="checklist" eyebrow="Чек-лист" title="Проверьте себя" :lead="tool.checklist.lead">
     <ToolGroups id="check" :groups="tool.checklist.groups" />
-    <div><a class="btn btn-ghost tool-pdf" :href="tool.links.checklist" target="_blank" rel="noopener">Скачать чек-лист в PDF <BaseIcon name="arrow" class="arrow" /></a></div>
+    <div><a class="btn btn-ghost tool-pdf" :href="tool.links.checklist" target="_blank" rel="noopener" @click="track('checklist')">Скачать чек-лист в PDF <BaseIcon name="arrow" class="arrow" /></a></div>
   </ToolSection>
 
   <ToolSection eyebrow="Дальше" title="Другие инструменты">

@@ -3,6 +3,7 @@ import { nextTick, reactive, ref } from 'vue'
 import { GOOGLE_FORM, PRIVACY_URL, WHATSAPP_NUMBER } from '../config'
 import { lead } from '../composables/useLead'
 import { confetti } from '../utils/confetti'
+import { goal } from '../utils/goal'
 import { formatPhone, isPhone } from '../utils/phone'
 import BaseIcon from './ui/BaseIcon.vue'
 
@@ -14,6 +15,14 @@ const sent = ref(false)
 const failed = ref(false)
 
 const TIMEOUT = 15000
+
+let started = false
+function onStart() {
+  if (started) return
+  started = true
+  goal('form_start')
+}
+
 // @имя, имя, ссылка t.me/имя или номер телефона
 const isTelegram = value => /^(@|(https?:\/\/)?t\.me\/)?[a-z]\w{3,31}$/i.test(value) || /^\+?[\d\s()-]{10,20}$/.test(value)
 const isEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(value)
@@ -37,7 +46,10 @@ async function validate() {
   invalid.email = Boolean(email) && !isEmail(email)
   invalid.consent = !form.consent
   const first = Object.keys(invalid).find(k => invalid[k])
-  if (first) root.value.elements[first].focus()
+  if (first) {
+    root.value.elements[first].focus()
+    goal('form_error', { reason: first }) // только название поля, без его содержимого
+  }
   return !first
 }
 
@@ -55,9 +67,11 @@ async function submit() {
     // Поэтому данные проверяем до отправки, а после неё показываем запасной путь — WhatsApp.
     await fetch(GOOGLE_FORM.action, { method: 'POST', mode: 'no-cors', body, signal: abort.signal })
     sent.value = true
+    goal('lead_form', { plan: data.plan })
     confetti(root.value)
   } catch (e) {
     failed.value = true
+    goal('form_error', { reason: 'network' })
   } finally {
     clearTimeout(timer)
     sending.value = false
@@ -66,7 +80,8 @@ async function submit() {
 </script>
 
 <template>
-  <form ref="root" class="form" :class="{ sent }" novalidate @submit.prevent="submit">
+  <!-- ym-disable-keys: Метрика не записывает то, что вводят в поля -->
+  <form ref="root" class="form ym-disable-keys" :class="{ sent }" novalidate @input="onStart" @submit.prevent="submit">
     <h3>Оставить заявку</h3>
     <p class="form-sub">Ответ в течение рабочего дня. Поля со&nbsp;звёздочкой <span class="req">*</span> обязательны</p>
     <div class="quiz-attached" :class="{ show: lead.attachedText }">

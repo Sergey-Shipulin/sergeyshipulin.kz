@@ -5,8 +5,9 @@ let playingVideo = null
 
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue'
+import { goal } from '../utils/goal'
 
-defineProps({
+const props = defineProps({
   src: { type: String, required: true },
   poster: { type: String, required: true },
   label: { type: String, required: true },
@@ -44,6 +45,7 @@ function toggle() {
 function onPlay() {
   if (playingVideo && playingVideo !== video.value) playingVideo.pause()
   playingVideo = video.value
+  if (!started.value) goal('video_play', { video: props.label }) // пауза и продолжение не считаются
   playing.value = started.value = true
   draw()
 }

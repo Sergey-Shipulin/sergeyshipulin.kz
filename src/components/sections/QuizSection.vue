@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { QUESTIONS, RESULTS } from '../../data/quiz'
 import { attachQuiz } from '../../composables/useLead'
 import { confetti } from '../../utils/confetti'
+import { goal } from '../../utils/goal'
 
 const stage = ref(null)
 const answers = ref([])
@@ -26,7 +27,7 @@ function winner() {
 
 let locked = false
 function pick(k) {
-  if (locked) return
+  if (locked || zone.value) return // повторное нажатие, пока вопрос сменяется итогом
   locked = true
   answers.value[index.value] = k
   setTimeout(() => {
@@ -38,6 +39,7 @@ function pick(k) {
 
 function finish() {
   zone.value = winner()
+  goal('quiz_done', { zone: zone.value })
   setTimeout(() => confetti(stage.value), 300)
 }
 

@@ -4,6 +4,7 @@ import { PHONE, WHATSAPP_NUMBER } from '../config'
 import { ui } from '../composables/useUi'
 import { useWindowEvent } from '../composables/useWindowEvent'
 import { finePointer, reduceMotion } from '../utils/env'
+import { goal } from '../utils/goal'
 import BaseIcon from './ui/BaseIcon.vue'
 
 // Сообщения бота — свой html из этого файла; текст посетителя выводится как обычный текст.
@@ -98,6 +99,7 @@ async function ask() {
   question.value = ''
   push({ who: 'user', text })
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Здравствуйте, Сергей! ' + text)}`, '_blank', 'noopener')
+  goal('chat_whatsapp')
   await say(`Открыл WhatsApp с вашим вопросом — осталось нажать «Отправить». Если удобнее, можно позвонить: <a href="${PHONE.href}" style="text-decoration:underline">${PHONE.label}</a>`)
 }
 
@@ -110,6 +112,7 @@ watch(() => ui.chatOpen, open => {
   teaser.value = false
   if (!open) return
   ui.chatSeen = true
+  goal('chat_open')
   if (!started) start()
   if (finePointer) setTimeout(() => input.value?.focus({ preventScroll: true }), 350)
 })
@@ -142,7 +145,7 @@ onBeforeUnmount(() => clearTimeout(teaserTimer))
         <div><b>Сергей Шипулин</b><span><i></i>Бизнес-трекер</span></div>
         <button class="chat-close" type="button" aria-label="Закрыть чат" @click="ui.chatOpen = false">×</button>
       </div>
-      <div ref="list" class="chat-msgs">
+      <div ref="list" class="chat-msgs ym-hide-content">
         <template v-for="m in messages" :key="m.id">
           <div v-if="m.typing" class="msg bot" style="padding:0"><span class="typing"><i></i><i></i><i></i></span></div>
           <div v-else-if="m.text" class="msg" :class="m.who">{{ m.text }}</div>
@@ -154,7 +157,7 @@ onBeforeUnmount(() => clearTimeout(teaserTimer))
           <button v-for="(option, i) in OPTIONS" :key="option.label" class="reply" type="button" :style="{ animationDelay: i * 50 + 'ms' }" @click="choose(option)">{{ option.label }}</button>
         </template>
       </div>
-      <form class="chat-input" @submit.prevent="ask">
+      <form class="chat-input ym-disable-keys" @submit.prevent="ask">
         <input ref="input" v-model="question" type="text" placeholder="Напишите свой вопрос…" autocomplete="off" aria-label="Ваш вопрос">
         <button type="submit" aria-label="Отправить"><BaseIcon name="send" stroke="2.2" style="stroke:#fff" /></button>
       </form>

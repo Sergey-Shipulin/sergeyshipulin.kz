@@ -1,5 +1,6 @@
 <script setup>
 import { lead } from '../../composables/useLead'
+import { goal } from '../../utils/goal'
 
 const plans = [
   {
@@ -11,6 +12,11 @@ const plans = [
     features: ['4 сессии в месяц по 2 часа', 'Фокус на одной приоритетной метрике', '2–3 гипотезы на каждый спринт', 'План внедрения и контроль реализации', 'Еженедельная корректировка действий', 'Минимальный срок — 3 месяца']
   }
 ]
+
+function select(plan) {
+  lead.plan = plan.title
+  goal('plan_select', { plan: plan.title })
+}
 </script>
 
 <template>
@@ -31,7 +37,7 @@ const plans = [
           <ul>
             <li v-for="feature in plan.features" :key="feature"><img src="../../assets/icons/check.svg" alt="">{{ feature }}</li>
           </ul>
-          <a class="btn btn-block" :class="plan.kind === 'featured' ? 'btn-primary' : 'btn-ghost'" href="#contact" @click="lead.plan = plan.title">Оставить заявку</a>
+          <a class="btn btn-block" :class="plan.kind === 'featured' ? 'btn-primary' : 'btn-ghost'" href="#contact" @click="select(plan)">Оставить заявку</a>
         </article>
       </div>
     </div>

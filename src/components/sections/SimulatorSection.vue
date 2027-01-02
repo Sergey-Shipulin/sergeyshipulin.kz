@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { toast } from '../../composables/useUi'
 import { confetti } from '../../utils/confetti'
+import { goal } from '../../utils/goal'
 import { createSimulatorCanvas, MAX, MIN } from '../../utils/simulatorCanvas'
 
 const START = [
@@ -66,6 +67,7 @@ function sprint(e) {
   const from = stage.cap
   stage.cap = Math.min(MAX, stage.cap + 30)
   sprints++
+  if (sprints === 1) goal('sim_sprint')
   showDelta(output.value - before)
   const moved = neck.value !== oldNeck
   addLog(`Спринт ${sprints}: <b>${stage.name}</b> ${from} → ${stage.cap}. Выход: ${before} → <b>${output.value}</b> клиентов/нед.` +
