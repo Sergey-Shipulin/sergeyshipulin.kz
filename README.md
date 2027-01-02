@@ -20,7 +20,7 @@ npm run lint       # проверка кода
   `projects.js` — проекты, `documents.js` — письма и сертификаты, `facts.js` — цифры;
   страницы собирает `src/AboutApp.vue` из `src/components/about/`
 - `src/utils/experience.js` — стаж в IT считается от 2021 года и сам растёт каждое 1 января
-- `src/utils/taplink.js` — ссылка «Все соцсети на Taplink» с UTM-метками страницы и места
+- `src/utils/taplink.js` — ссылки на Taplink и блог с UTM-метками страницы и места
 - `src/config.js` — телефон, WhatsApp, Google Форма
 - `src/assets/styles/main.css` — общие стили, `tools.css` и `about.css` — стили разделов
 - `public/index.html` — заголовок, описание, микроразметка

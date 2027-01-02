@@ -3,11 +3,12 @@ import { onMounted, reactive, ref } from 'vue'
 import { PHONE } from '../config'
 import { headerLinks } from '../data/navigation'
 import { ui } from '../composables/useUi'
+import { useBlogLinks } from '../utils/taplink'
 import { useWindowEvent } from '../composables/useWindowEvent'
 
 // section — адрес раздела, к которому относится страница: /tools/ или /about/
 const props = defineProps({ home: Boolean, section: { type: String, default: '' } })
-const links = headerLinks(props.home)
+const links = useBlogLinks()(headerLinks(props.home), 'header')
 // на внутренних страницах всегда подсвечен свой раздел
 const ownLink = props.home ? -1 : links.findIndex(l => l.href === props.section)
 

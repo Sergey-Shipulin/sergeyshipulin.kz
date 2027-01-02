@@ -2,9 +2,10 @@
 import { PHONE } from '../config'
 import { sectionLinks } from '../data/navigation'
 import { ui } from '../composables/useUi'
+import { useBlogLinks } from '../utils/taplink'
 
 const props = defineProps({ home: Boolean })
-const links = sectionLinks(props.home)
+const links = useBlogLinks()(sectionLinks(props.home), 'menu')
 const close = () => { ui.menuOpen = false }
 </script>
 

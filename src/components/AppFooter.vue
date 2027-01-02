@@ -1,9 +1,9 @@
 <script setup>
 import { sectionLinks } from '../data/navigation'
-import { useTaplink } from '../utils/taplink'
+import { useBlogLinks, useTaplink } from '../utils/taplink'
 
 const props = defineProps({ home: Boolean })
-const links = sectionLinks(props.home)
+const links = useBlogLinks()(sectionLinks(props.home), 'footer')
 const taplink = useTaplink()
 </script>
 
