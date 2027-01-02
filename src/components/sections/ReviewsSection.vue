@@ -2,18 +2,18 @@
 import ReviewVideo from '../ReviewVideo.vue'
 import video1 from '../../assets/videos/video1.mp4'
 import video2 from '../../assets/videos/video2.mp4'
-import poster1 from '../../assets/images/review1-poster.jpg'
-import poster2 from '../../assets/images/review2-poster.jpg'
+import poster1 from '../../assets/images/review1-cover.webp'
+import poster2 from '../../assets/images/review2-cover.webp'
 
 const reviews = [
   {
-    name: 'Мадина Тайлакбаева', company: 'Alga Group', video: video1, poster: poster1,
+    name: 'Мадина Тайлакбаева', company: 'Alga Group', video: video1, poster: poster1, metric: '500+', caption: 'лидов за 1 день',
     label: 'Смотреть видеоотзыв Мадины Тайлакбаевой',
     before: 'Готовый бизнес-план и стратегия работать в убыток первый год. Интервью с клиентами не проводились, гипотезы не проверялись.',
     after: 'Освоила проблемные интервью, быстро запускает MVP через No Code. В одном из запусков — 500+ лидов за 0 тенге за 1 день. Решения принимаются на основе рынка, а не предположений.'
   },
   {
-    name: 'Андрей Сергиенко', company: 'OquMarket', video: video2, poster: poster2,
+    name: 'Андрей Сергиенко', company: 'OquMarket', video: video2, poster: poster2, metric: '10', caption: 'первых предоплат',
     label: 'Смотреть видеоотзыв Андрея Сергиенко',
     before: 'Только идея без подтверждённого спроса и понимания аудитории.',
     after: 'Провёл 20 интервью за неделю, собрал MVP, получил первые 10 предоплат. Проект перешёл от идеи к реальным деньгам.'
@@ -41,7 +41,7 @@ const reviews = [
       </div>
       <div class="reviews">
         <article v-for="review in reviews" :key="review.name" v-spot v-reveal class="card review spot">
-          <ReviewVideo :src="review.video" :poster="review.poster" :label="review.label" />
+          <ReviewVideo :src="review.video" :poster="review.poster" :label="review.label" :metric="review.metric" :caption="review.caption" />
           <div>
             <div class="review-head"><h3>{{ review.name }}</h3><span class="company">{{ review.company }}</span></div>
             <div class="review-body">

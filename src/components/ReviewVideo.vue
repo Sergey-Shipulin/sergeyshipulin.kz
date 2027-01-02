@@ -9,7 +9,9 @@ import { computed, onBeforeUnmount, ref } from 'vue'
 defineProps({
   src: { type: String, required: true },
   poster: { type: String, required: true },
-  label: { type: String, required: true }
+  label: { type: String, required: true },
+  metric: { type: String, required: true },
+  caption: { type: String, required: true }
 })
 
 const RING = 2 * Math.PI * 48.5
@@ -65,6 +67,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
     <span class="wave"></span>
     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="48.5" /><circle class="fg" cx="50" cy="50" r="48.5" :style="ring" /></svg>
     <video ref="video" :src="src" :poster="poster" preload="metadata" playsinline @play="onPlay" @pause="onPause" @ended="onEnded" @loadedmetadata="time = format(video.duration)"></video>
+    <span class="cover"><img :src="poster" alt="" loading="lazy"><b>{{ metric }}</b><small>{{ caption }}</small></span>
     <button class="play" type="button" :aria-label="label"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg></span></button>
     <span class="time">{{ time }}</span>
   </div>

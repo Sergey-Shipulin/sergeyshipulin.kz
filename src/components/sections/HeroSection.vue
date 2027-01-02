@@ -29,7 +29,7 @@ function onMove(e) {
         <div class="hero-grid"></div>
         <div class="hero-copy">
           <h1>
-            <span class="badge"><span class="badge-dot"></span>Бизнес-консультант Сергей Шипулин</span>{{ ' ' }}
+            <span class="badge"><span class="badge-dot"></span>Сергей Шипулин</span>{{ ' ' }}
             <span data-split class="hero-title" :class="{ in: titleIn }">
               <template v-for="(word, i) in title" :key="word"><span class="w"><span :style="{ '--i': i }">{{ word }}</span></span>{{ ' ' }}</template>
               <em style="font-style:normal">

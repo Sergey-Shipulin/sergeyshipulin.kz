@@ -14,6 +14,7 @@ export const certificates = typo([
   { file: 'cert-marketing', title: 'Интернет-маркетолог', text: 'GeekBrains, 2024' },
   { file: 'cert-coursera', title: 'Introduction to Project Management', text: 'Coursera' },
   { file: 'cert-javascript', title: 'JavaScript Tutorial', text: 'SoloLearn' },
+  { file: 'cert-javascript-basic', title: 'JavaScript Basics', text: 'SoloLearn' },
   { file: 'cert-html', title: 'HTML', text: 'SoloLearn' },
   { file: 'cert-css', title: 'CSS', text: 'SoloLearn' }
 ])

@@ -65,7 +65,6 @@ onMounted(() => requestAnimationFrame(update))
       <div class="header-bar">
         <a :href="home ? '#top' : '/'" class="logo" aria-label="На главную">
           <span class="logo-name">Шипулин</span>
-          <span class="logo-tag">бизнес-трекинг</span>
         </a>
         <nav ref="nav" class="nav" aria-label="Основная навигация">
           <span class="nav-pill" :style="pill"></span>

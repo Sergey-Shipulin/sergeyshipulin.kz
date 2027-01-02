@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, ref } from 'vue'
-import poster from '../assets/images/interview-poster.jpg'
+import poster from '../assets/images/interview-cover.webp'
 
 // До нажатия показываем свою обложку: YouTube всегда ставит кадр, выбранный каналом.
 // Плеер загружается только после нажатия и начинает с 0:40, сразу с разговора.
@@ -28,8 +28,11 @@ async function play() {
     allowfullscreen
   ></iframe>
   <button v-else class="video-poster" type="button" :aria-label="`Смотреть: ${TITLE}`" @click="play">
-    <img :src="poster" alt="" width="1280" height="720" loading="lazy">
-    <span class="video-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg></span>
-    <span class="video-caption"><b>Интервью с бизнес-трекером</b><small>Qonaev Media · YouTube</small></span>
+    <img :src="poster" alt="" width="1280" height="800" loading="lazy">
+    <span class="video-caption">
+      <small>Интервью · Qonaev Media</small>
+      <b>Сергей<br>Шипулин</b>
+      <span class="video-play"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg></i>Смотреть</span>
+    </span>
   </button>
 </template>
