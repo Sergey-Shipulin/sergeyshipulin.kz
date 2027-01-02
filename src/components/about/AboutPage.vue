@@ -25,7 +25,7 @@ const numbers = [
         <div class="about-intro">
           <div>
             <h1>Сергей Шипулин: <span class="accent-word">от&nbsp;кода до&nbsp;роста бизнеса</span></h1>
-            <p class="tool-lead">Бизнес-трекер: помогаю предпринимателям расти. Прошёл путь от&nbsp;backend-разработчика до&nbsp;технического директора и&nbsp;сооснователя агентства. Отдельно работаю в&nbsp;Astana Hub и&nbsp;развиваю стартапы Алматинской области.</p>
+            <p class="tool-lead">Бизнес-трекер: помогаю предпринимателям расти. Прошёл путь от&nbsp;backend-разработчика до&nbsp;технического директора и&nbsp;сооснователя агентства. Отдельно работаю в&nbsp;Alatau Hub и&nbsp;развиваю стартапы Алматинской области.</p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="#contact">Пройти диагностику <BaseIcon name="arrow" class="arrow" /></a>
               <a class="btn btn-ghost" :href="projectsPage.path">Смотреть проекты</a>

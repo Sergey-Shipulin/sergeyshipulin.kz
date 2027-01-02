@@ -1,5 +1,6 @@
 export const TOOLS_PATH = '/tools/'
 export const ABOUT_PATH = '/about/'
+export const BLOG_URL = 'https://blog.sergeyshipulin.kz/'
 
 const links = [
   { href: '#audience', label: 'Для кого' },
@@ -10,7 +11,8 @@ const links = [
   { href: TOOLS_PATH, label: 'Инструменты' },
   { href: '#pricing', label: 'Тарифы' },
   { href: '#reviews', label: 'Отзывы' },
-  { href: ABOUT_PATH, label: 'Обо мне' }
+  { href: ABOUT_PATH, label: 'Обо мне' },
+  { href: BLOG_URL, label: 'Блог' }
 ]
 
 // Секции есть только на главной, поэтому с других страниц ссылка ведёт на /#секция.

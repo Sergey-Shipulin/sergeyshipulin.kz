@@ -11,7 +11,7 @@ const close = () => { ui.menuOpen = false }
 <template>
   <div id="mobileMenu" class="mobile-menu" :aria-hidden="!ui.menuOpen">
     <nav aria-label="Мобильная навигация">
-      <a v-for="(link, i) in links" :key="link.href" :href="link.href" @click="close"><small>0{{ i + 1 }}</small>{{ link.label }}</a>
+      <a v-for="(link, i) in links" :key="link.href" :href="link.href" @click="close"><small>{{ String(i + 1).padStart(2, '0') }}</small>{{ link.label }}</a>
     </nav>
     <div class="mobile-menu-foot">
       <a class="phone" :href="PHONE.href" @click="close">{{ PHONE.label }}</a>

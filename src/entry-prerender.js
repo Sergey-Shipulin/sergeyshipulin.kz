@@ -25,7 +25,7 @@ export const sections = [
     person: {
       birthDate: '2003-06-21',
       jobTitle: ['Бизнес-трекер', 'Бизнес-консультант'],
-      worksFor: { '@type': 'Organization', name: 'Astana Hub' },
+      worksFor: { '@type': 'Organization', name: 'Alatau Hub' },
       alumniOf: { '@type': 'EducationalOrganization', name: education[1].title.replace(/\u00a0/g, ' ') },
       sameAs: socials
     }
