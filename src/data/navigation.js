@@ -1,6 +1,7 @@
 export const TOOLS_PATH = '/tools/'
 export const ABOUT_PATH = '/about/'
 export const BLOG_URL = 'https://blog.sergeyshipulin.kz/'
+export const BRANDBOOK_URL = 'https://drive.google.com/file/d/1fkggsApVy3jXGj5x4CCxKCsaqfsuvHvr/view?usp=sharing'
 
 const links = [
   { href: '#audience', label: 'Для кого' },
