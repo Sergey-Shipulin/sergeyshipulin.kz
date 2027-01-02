@@ -70,12 +70,12 @@ async function submit() {
       </div>
       <div class="field">
         <input id="f-tg" v-model="form.telegram" name="telegram" type="text" placeholder=" " autocapitalize="off">
-        <label for="f-tg">Telegram <small>необязательно</small></label>
+        <label for="f-tg">Telegram</label>
       </div>
     </div>
     <div class="field" :class="{ invalid: invalid.email }">
       <input id="f-email" v-model="form.email" name="email" type="email" inputmode="email" placeholder=" " autocomplete="email" @input="invalid.email = false">
-      <label for="f-email">Email <small>необязательно</small></label>
+      <label for="f-email">Email</label>
       <div class="err">Похоже, в email опечатка</div>
     </div>
     <label class="consent" :class="{ invalid: invalid.consent }">

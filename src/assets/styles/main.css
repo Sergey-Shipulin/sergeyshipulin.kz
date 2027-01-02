@@ -516,8 +516,6 @@ a.home-tool:hover { transform: translateY(-4px); }
 }
 .field label { position: absolute; left: 19px; top: 19px; font-size: 16px; color: var(--dim); pointer-events: none; transition: all .2s var(--ease); }
 .field input:focus + label, .field input:not(:placeholder-shown) + label { top: 9px; font-size: 12px; font-weight: 700; color: var(--muted); }
-.field label small { font-size: 13px; }
-.field input:focus + label small, .field input:not(:placeholder-shown) + label small { font-size: inherit; font-weight: 500; }
 .req { color: var(--accent-light); font-weight: 700; }
 .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(191,0,255,.15); }
 .field.invalid input { border-color: var(--red); animation: shake .4s; }
