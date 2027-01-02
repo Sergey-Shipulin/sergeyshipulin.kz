@@ -80,8 +80,8 @@ async function submit() {
 </script>
 
 <template>
-  <!-- ym-disable-keys: Метрика не записывает то, что вводят в поля -->
-  <form ref="root" class="form ym-disable-keys" :class="{ sent }" novalidate @input="onStart" @submit.prevent="submit">
+  <!-- ym-disable-keys: Метрика не записывает поле и не собирает из него контакты. Класс нужен на каждом поле, на форме он не действует -->
+  <form ref="root" class="form" :class="{ sent }" novalidate @input="onStart" @submit.prevent="submit">
     <h3>Оставить заявку</h3>
     <p class="form-sub">Ответ в течение рабочего дня. Поля со&nbsp;звёздочкой <span class="req">*</span> обязательны</p>
     <div class="quiz-attached" :class="{ show: lead.attachedText }">
@@ -89,24 +89,24 @@ async function submit() {
       <span>{{ lead.attachedText }}</span>
     </div>
     <div class="field" :class="{ invalid: invalid.name }">
-      <input id="f-name" v-model="form.name" name="name" type="text" placeholder=" " autocomplete="name" required :aria-invalid="invalid.name" @input="invalid.name = false">
+      <input id="f-name" class="ym-disable-keys" v-model="form.name" name="name" type="text" placeholder=" " autocomplete="name" required :aria-invalid="invalid.name" @input="invalid.name = false">
       <label for="f-name">Ваше имя <span class="req" aria-hidden="true">*</span></label>
       <div class="err">Как к вам обращаться?</div>
     </div>
     <div class="row-2">
       <div class="field" :class="{ invalid: invalid.phone }">
-        <input id="f-phone" :value="form.phone" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel" required :aria-invalid="invalid.phone" @input="onPhone">
+        <input id="f-phone" class="ym-disable-keys" :value="form.phone" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel" required :aria-invalid="invalid.phone" @input="onPhone">
         <label for="f-phone">Телефон <span class="req" aria-hidden="true">*</span></label>
         <div class="err">Номер целиком: +7 и ещё 10 цифр</div>
       </div>
       <div class="field" :class="{ invalid: invalid.telegram }">
-        <input id="f-tg" v-model="form.telegram" name="telegram" type="text" placeholder=" " autocapitalize="off" :aria-invalid="invalid.telegram" @input="invalid.telegram = false">
+        <input id="f-tg" class="ym-disable-keys" v-model="form.telegram" name="telegram" type="text" placeholder=" " autocapitalize="off" :aria-invalid="invalid.telegram" @input="invalid.telegram = false">
         <label for="f-tg">Telegram</label>
         <div class="err">Например, @username</div>
       </div>
     </div>
     <div class="field" :class="{ invalid: invalid.email }">
-      <input id="f-email" v-model="form.email" name="email" type="email" inputmode="email" placeholder=" " autocomplete="email" :aria-invalid="invalid.email" @input="invalid.email = false">
+      <input id="f-email" class="ym-disable-keys" v-model="form.email" name="email" type="email" inputmode="email" placeholder=" " autocomplete="email" :aria-invalid="invalid.email" @input="invalid.email = false">
       <label for="f-email">Email</label>
       <div class="err">Похоже, в email опечатка</div>
     </div>

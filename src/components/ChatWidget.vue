@@ -157,8 +157,8 @@ onBeforeUnmount(() => clearTimeout(teaserTimer))
           <button v-for="(option, i) in OPTIONS" :key="option.label" class="reply" type="button" :style="{ animationDelay: i * 50 + 'ms' }" @click="choose(option)">{{ option.label }}</button>
         </template>
       </div>
-      <form class="chat-input ym-disable-keys" @submit.prevent="ask">
-        <input ref="input" v-model="question" type="text" placeholder="Напишите свой вопрос…" autocomplete="off" aria-label="Ваш вопрос">
+      <form class="chat-input" @submit.prevent="ask">
+        <input ref="input" v-model="question" class="ym-disable-keys" type="text" placeholder="Напишите свой вопрос…" autocomplete="off" aria-label="Ваш вопрос">
         <button type="submit" aria-label="Отправить"><BaseIcon name="send" stroke="2.2" style="stroke:#fff" /></button>
       </form>
     </div>
